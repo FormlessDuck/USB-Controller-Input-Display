@@ -98,7 +98,8 @@
             "left": {
                 "center": [175, 205],
                 "size": [96, 96],
-                "MAX_OFFSET": 12
+                "MAX_OFFSET": 12,
+                "image": "UIElements/N64/THUMB_STICK.png"
             }
         },
         "inputMap": {
