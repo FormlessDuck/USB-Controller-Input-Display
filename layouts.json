@@ -34,7 +34,7 @@
                 "pressed": "UIElements/N64/R_Button_Pressed.png"
             },
             "Z": {
-                "pos": [175, 75],
+                "pos": [175, 65],
                 "size": [32, 32],
                 "unpressed": "UIElements/N64/Z_Button.png", 
                 "pressed": "UIElements/N64/Z_Button_Pressed.png"

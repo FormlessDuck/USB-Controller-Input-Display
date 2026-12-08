@@ -140,11 +140,11 @@ class InputDisplay(ctk.CTk):
         self.UIButtons = {}
         for button, values in self.n64Buttons.items():
             buttonSize = values.get("size", {})
+            pressedImg = ImageTk.PhotoImage(Image.open(values.get("pressed", {})).resize((buttonSize[0], buttonSize[1])))
             unpressedImg = ImageTk.PhotoImage(Image.open(values.get("unpressed", {})).resize((buttonSize[0], buttonSize[1])))
             buttonX, buttonY = self.n64Buttons.get(button, {}).get("pos", {})
             buttonUI = self.canvas.create_image(buttonX, buttonY, image = unpressedImg, anchor = "center")
-            self.UIButtons[button] = buttonUI
-        print(self.UIButtons)
+            self.UIButtons[button] = [buttonUI, unpressedImg, pressedImg]
 
         self.n64Stick = self.n64Layout.get("sticks", {}).get("left", {})
 
@@ -162,10 +162,11 @@ class InputDisplay(ctk.CTk):
 
     def updateButtonImage(self, button, isPressed):
         wasPressed = self.prevButtons.get(button, False)
+        buttonId = self.UIButtons.get(button, [None])[0]
 
         if isPressed != wasPressed and button in self.UIButtons:  
-            newImg = ImageTk.PhotoImage(Image.open(self.n64Buttons.get(button, {}).get("pressed" if isPressed else "unpressed", {})).resize(self.n64Buttons.get(button, {}).get("size", {})))
-            self.canvas.itemconfig(self.UIButtons[button], image = newImg)
+            newImg = self.UIButtons[button][2] if isPressed else self.UIButtons[button][1]
+            self.canvas.itemconfig(buttonId, image = newImg)
 
         self.prevButtons[button] = isPressed
 
