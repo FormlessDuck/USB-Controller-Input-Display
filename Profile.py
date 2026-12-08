@@ -12,7 +12,7 @@ class ProfileTest(ctk.CTk):
     def __init__(self):
         super().__init__(fg_color = "Gray25")
 
-        self.root_dir = "../"
+        self.root_dir = ""
         
         self.activeLayout = None
         
@@ -56,7 +56,7 @@ class ProfileTest(ctk.CTk):
         self.loadData()
         
     def loadData(self):
-        with open("../layouts.json", "r", encoding = "utf-8") as f:
+        with open("layouts.json", "r", encoding = "utf-8") as f:
             self.layouts = json.load(f)
 
         # self.n64Layout = self.layouts.get("N64", {})
@@ -83,23 +83,22 @@ class ProfileTest(ctk.CTk):
         for button, values in self.layouts.get(mapLabel).get("buttons").items(): # will never throw because of the check on line 78. If mapLabel is not in self.layouts, we have a bigger problem.
             buttonSize = values.get("size", {})
             pressedImg = ImageTk.PhotoImage(Image.open(self.root_dir + values.get("pressed", {}))
-                                            .resize((buttonSize[0], buttonSize[1])))
+                                            .resize((buttonSize[0], buttonSize[1]))) 
             unpressedImg = ImageTk.PhotoImage(Image.open(self.root_dir + values.get("unpressed", {}))
                                               .resize((buttonSize[0], buttonSize[1])))
             buttonX, buttonY = values.get("pos", {})
-            buttonUI = self.canvas.create_image(buttonX, buttonY, image = unpressedImg, anchor = "center")
-            self.UIButtons[button] = [buttonUI, unpressedImg, pressedImg]
+            buttonID = self.canvas.create_image(buttonX, buttonY, image = unpressedImg, anchor = "center")
+            self.UIButtons[button] = [buttonID, unpressedImg, pressedImg]
 
         # Just left this and can mess with it later
-        # # self.n64Stick = self.n64Layout.get("sticks", {}).get("left", {})
-
-        # # self.stickImage = ImageTk.PhotoImage(Image.open(self.root_dir + self.n64Stick.get("image", {})).resize(self.n64Stick.get("size", {})))
-        # # self.stickX, self.stickY = self.n64Buttons.get("THUMB_BASE", {}).get("pos", {})
-        # # self.stickId = self.canvas.create_image(self.stickX, self.stickY, image = self.stickImage, anchor = "center")
-
-        # # self.stickCenter = self.n64Stick.get("center", {})
-        # # self.MAX_OFFSET = self.n64Stick.get("MAX_OFFSET", {})
-        # # self.prevStick = (0.0, 0.0)
+        self.UISticks = {}
+        for stick, values in self.layouts.get(mapLabel).get("sticks").items():
+            stickSize = values.get("size", {})
+            stickImg = ImageTk.PhotoImage(Image.open(self.root_dir + values.get("image", {}))
+                                          .resize((stickSize[0], stickSize[1])))
+            stickX, stickY = values.get("center", {})
+            stickID = self.canvas.create_image(stickX, stickY, image = stickImg, anchor = "center")
+            self.UISticks[stick] = [stickID, stickImg]
 
     # Update values in the buttons, labels, menus, etc
     def update_frame_bar_ui(self):

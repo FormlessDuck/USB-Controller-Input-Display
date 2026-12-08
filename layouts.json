@@ -124,103 +124,120 @@
     "background": "",
     "buttons": {
       "A": {
-        "pos": [ 280, 160 ],
+        "pos": [ 305, 165 ],
         "size": [ 48, 48 ],
         "unpressed": "UIElements/XBox/xbox_button_color_a.png",
         "pressed": "UIElements/XBox/xbox_button_color_a_outline.png"
       },
       "B": {
-        "pos": [ 245, 115 ],
+        "pos": [ 340, 130 ],
         "size": [ 48, 48 ],
         "unpressed": "UIElements/XBox/xbox_button_color_b.png",
         "pressed": "UIElements/XBox/xbox_button_color_b_outline.png"
       },
       "X": {
-        "pos": [ 305, 95 ],
-        "size": [ 32, 32 ],
+        "pos": [ 270, 130 ],
+        "size": [ 48, 48 ],
         "unpressed": "UIElements/XBox/xbox_button_color_x.png",
         "pressed": "UIElements/XBox/xbox_button_color_x_outline.png",
         "note": "copied data from C_LEFT"
       },
       "Y": {
-        "pos": [ 335, 125 ],
-        "size": [ 32, 32 ],
+        "pos": [ 305, 95 ],
+        "size": [ 48, 48 ],
         "unpressed": "UIElements/XBox/xbox_button_color_y.png",
         "pressed": "UIElements/XBox/xbox_button_color_y_outline.png",
         "note": "copied data from C_DOWN"
       },
       "START": {
-        "pos": [ 175, 115 ],
-        "size": [ 48, 48 ],
+        "pos": [ 225, 100 ],
+        "size": [ 32, 32 ],
         "unpressed": "UIElements/XBox/xbox_button_menu.png",
         "pressed": "UIElements/XBox/xbox_button_menu_outline.png"
       },
-      "L": {
-        "pos": [ 102, 50 ],
+      "BACK": {
+        "pos": [ 160, 100 ],
+        "size": [ 32, 32 ],
+        "unpressed": "UIElements/XBox/xbox_button_view.png",
+        "pressed": "UIElements/XBox/xbox_button_view_outline.png"
+      },
+      "LB": {
+        "pos": [ 102, 40 ],
         "size": [ 64, 64 ],
         "unpressed": "UIElements/XBox/xbox_lb.png",
         "pressed": "UIElements/XBox/xbox_lb_outline.png"
       },
-      "R": {
-        "pos": [ 247, 50 ],
+      "RB": {
+        "pos": [ 285, 40 ],
         "size": [ 64, 64 ],
         "unpressed": "UIElements/XBox/xbox_rb.png",
         "pressed": "UIElements/XBox/xbox_rb_outline.png"
       },
       "D-UP": {
-        "pos": [ 80, 115 ],
+        "pos": [ 120, 190 ],
         "size": [ 96, 96 ],
         "unpressed": "UIElements/XBox/xbox_dpad_up_outline.png",
         "pressed": "UIElements/XBox/xbox_dpad_up_outline.png"
       },
       "D-DOWN": {
-        "pos": [ 80, 115 ],
+        "pos": [ 120, 190 ],
         "size": [ 96, 96 ],
         "unpressed": "UIElements/XBox/xbox_dpad_down_outline.png",
         "pressed": "UIElements/XBox/xbox_dpad_up_outline.png"
       },
       "D-LEFT": {
-        "pos": [ 80, 115 ],
+        "pos": [ 120, 190 ],
         "size": [ 96, 96 ],
         "unpressed": "UIElements/XBox/xbox_dpad_left_outline.png",
         "pressed": "UIElements/XBox/xbox_dpad_left_outline.png"
       },
       "D-RIGHT": {
-        "pos": [ 80, 115 ],
+        "pos": [ 120, 190 ],
         "size": [ 96, 96 ],
         "unpressed": "UIElements/XBox/xbox_dpad_right_outline.png",
         "pressed": "UIElements/XBox/xbox_dpad_right_outline.png"
       },
-      "THUMB_BASE": {
-        "pos": [ 175, 205 ],
-        "size": [ 96, 96 ],
+      "THUMB_BASE_LEFT": {
+        "pos": [ 80, 105 ],
+        "size": [ 80, 80 ],
+        "unpressed": "UIElements/N64/THUMB_BASE.png",
+        "pressed": "UIElements/N64/THUMB_BASE.png"
+      },
+      "THUMB_BASE_RIGHT": {
+        "pos": [ 240, 190 ],
+        "size": [ 80, 80 ],
         "unpressed": "UIElements/N64/THUMB_BASE.png",
         "pressed": "UIElements/N64/THUMB_BASE.png"
       }
     },
     "sticks": {
       "left": {
-        "center": [ 175, 205 ],
-        "size": [ 96, 96 ],
+        "center": [ 80, 105 ],
+        "size": [ 80, 80 ],
+        "MAX_OFFSET": 12,
+        "image": "UIElements/N64/THUMB_STICK.png"
+      },
+      "right": {
+        "center": [ 240, 190 ],
+        "size": [ 80, 80],
         "MAX_OFFSET": 12,
         "image": "UIElements/N64/THUMB_STICK.png"
       }
     },
     "inputMap": {
-      "A": "B",
-      "B": "A",
-      "X": "C-LEFT",
-      "Y": "C-DOWN",
-      "START": "C-UP",
-      "BACK": "C-RIGHT",
-      "LEFTSHOULDER": "L",
-      "RIGHTSHOULDER": "R",
+      "A": "A",
+      "B": "B",
+      "X": "X",
+      "Y": "Y",
+      "START": "START",
+      "BACK": "BACK",
+      "LEFTSHOULDER": "LB",
+      "RIGHTSHOULDER": "RB",
       "DPUP": "D-UP",
       "DPDOWN": "D-DOWN",
       "DPLEFT": "D-LEFT",
       "DPRIGHT": "D-RIGHT",
-      "GUIDE": "START",
-      "Z": "Z"
+      "GUIDE": "GUIDE"
     }
   }
 }

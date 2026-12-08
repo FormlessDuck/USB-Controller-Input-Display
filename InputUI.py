@@ -4,6 +4,7 @@ import ctypes
 import sdl2
 import customtkinter as ctk
 from PIL import Image, ImageTk
+from Profile import ProfileTest
 
 class InputDisplay(ctk.CTk):
 
@@ -20,41 +21,6 @@ class InputDisplay(ctk.CTk):
         self.n64Map = self.n64Layout.get("inputMap", {})
 
         self.n64Buttons = self.n64Layout.get("buttons", {})
-
-        # self.n64MapDefault = {
-        #     # "A": "B",
-        #     # "B": "A", 
-        #     # "X": "C-LEFT", 
-        #     # "Y": "C-DOWN", 
-        #     # "START": "C-UP",
-        #     # "BACK": "C-RIGHT", 
-        #     # "LEFTSHOULDER": "L", 
-        #     # "RIGHTSHOULDER": "R", 
-        #     # "DPUP": "D-UP", 
-        #     # "DPDOWN": "D-DOWN", 
-        #     # "DPLEFT": "D-LEFT",
-        #     # "DPRIGHT": "D-RIGHT",
-        #     # "GUIDE": "START",
-        #     # "Z": "Z"
-        # }
-
-        # self.n64Buttons = {
-        #     "A": (280, 220 - 60),
-        #     "B": (245, 175 - 60),
-        #     "C-UP": (335, 125 - 60),
-        #     "C-DOWN": (335, 185 - 60),
-        #     "C-LEFT": (305, 155 - 60),
-        #     "C-RIGHT": (365, 155 - 60),
-        #     "START": (175, 175 - 60),
-        #     "Z": (173 + 2, 125 - 60),
-        #     "L": (100 + 2, 110 - 60),
-        #     "R": (245 + 2, 110 - 60),
-        #     "D-RIGHT": (80, 175 - 60),
-        #     "D-UP": (80, 175 - 60),
-        #     "D-LEFT": (80, 175 - 60),
-        #     "D-DOWN": (80, 175 - 60), 
-        #     "THUMB_BASE": (175, 265 - 60)
-        # }
 
         self.standardController = None # For use with standard controllers, i.e, XBox, Playstation, Switch
         self.genericController = None #For use with generic gamepads that use raw usb data
@@ -73,69 +39,6 @@ class InputDisplay(ctk.CTk):
             highlightthickness = 0
         )
         self.canvas.pack()
-
-        # self.UIElements = {
-        #     "A": (
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/A_Button.png").resize((48, 48))),
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/A_Button_Pressed.png").resize((48, 48))),
-        #     ),
-        #     "B": (
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/B_Button.png").resize((48, 48))),
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/B_Button_Pressed.png").resize((48, 48))),
-        #     ),
-        #     "C-UP": (
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/C_UP_Button.png").resize((32, 32))),
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/C_UP_Button_Pressed.png").resize((32, 32))),
-        #     ),
-        #     "C-DOWN": (
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/C_DOWN_Button.png").resize((32, 32))),
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/C_DOWN_Button_Pressed.png").resize((32, 32))),
-        #     ),
-        #     "C-LEFT": (
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/C_LEFT_Button.png").resize((32, 32))),
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/C_LEFT_Button_Pressed.png").resize((32, 32))),
-        #     ),
-        #     "C-RIGHT": (
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/C_RIGHT_Button.png").resize((32, 32))),
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/C_RIGHT_Button_Pressed.png").resize((32, 32))),
-        #     ),
-        #     "START": (
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/START_Button.png").resize((48, 48))),
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/START_Button_Pressed.png").resize((48, 48))),
-        #     ),
-        #     "Z": (
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/Z_Button.png").resize((32, 32))),
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/Z_Button_Pressed.png").resize((32, 32))),
-        #     ),
-        #     "L": (
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/L_Button.png").resize((64, 64))),
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/L_Button_Pressed.png").resize((64, 64))),
-        #     ),
-        #     "R": (
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/R_Button.png").resize((64, 64))),
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/R_Button_Pressed.png").resize((64, 64)))
-        #     ), 
-        #     "D-RIGHT": (
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/D_RIGHT_Button.png").resize((96, 96))),
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/D_RIGHT_Button_Pressed.png").resize((96, 96)))
-        #     ),
-        #     "D-UP": (
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/D_UP_Button.png").resize((96, 96))),
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/D_UP_Button_Pressed.png").resize((96, 96)))
-        #     ),
-        #     "D-LEFT": (
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/D_LEFT_Button.png").resize((96, 96))),
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/D_LEFT_Button_Pressed.png").resize((96, 96)))
-        #     ),
-        #     "D-DOWN": (
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/D_DOWN_Button.png").resize((96, 96))),
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/D_DOWN_Button_Pressed.png").resize((96, 96)))
-        #     ), 
-        #     "THUMB_BASE": (
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/THUMB_BASE.png").resize((96, 96))),
-        #         ImageTk.PhotoImage(Image.open("UIElements/N64/THUMB_BASE.png").resize((96, 96)))
-        #     )
-        # }
 
         self.UIButtons = {}
         for button, values in self.n64Buttons.items():
