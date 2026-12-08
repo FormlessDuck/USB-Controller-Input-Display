@@ -59,9 +59,9 @@ class ProfileTest(ctk.CTk):
         with open("../layouts.json", "r", encoding = "utf-8") as f:
             self.layouts = json.load(f)
 
-        self.n64Layout = self.layouts.get("N64", {})
-        self.n64Map = self.n64Layout.get("inputMap", {})
-        self.n64Buttons = self.n64Layout.get("buttons", {})
+        # self.n64Layout = self.layouts.get("N64", {})
+        # self.n64Map = self.n64Layout.get("inputMap", {})
+        # self.n64Buttons = self.n64Layout.get("buttons", {})
         
         # Functions to call after data load
         self.update_frame_bar_ui()
@@ -80,7 +80,7 @@ class ProfileTest(ctk.CTk):
 
         self.UIButtons = {}
         # for button, values in self.n64Buttons.items():
-        for button, values in self.layouts.get(mapLabel).get("buttons").items():
+        for button, values in self.layouts.get(mapLabel).get("buttons").items(): # will never throw because of the check on line 78. If mapLabel is not in self.layouts, we have a bigger problem.
             buttonSize = values.get("size", {})
             pressedImg = ImageTk.PhotoImage(Image.open(self.root_dir + values.get("pressed", {}))
                                             .resize((buttonSize[0], buttonSize[1])))
