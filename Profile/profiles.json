@@ -1,0 +1,61 @@
+[
+  {
+    "name": "default",
+    "layout": "N64",
+    "inputMap": {
+      "A": "B",
+      "B": "A",
+      "X": "C-LEFT",
+      "Y": "C-DOWN",
+      "START": "C-UP",
+      "BACK": "C-RIGHT",
+      "LEFTSHOULDER": "L",
+      "RIGHTSHOULDER": "R",
+      "DPUP": "D-UP",
+      "DPDOWN": "D-DOWN",
+      "DPLEFT": "D-LEFT",
+      "DPRIGHT": "D-RIGHT",
+      "GUIDE": "START",
+      "Z": "Z"
+    }
+  },
+  {
+    "name": "firstN64Profile",
+    "layout": "N64",
+    "inputMap": {
+      "A": "B",
+      "B": "A",
+      "X": "C-LEFT",
+      "Y": "C-DOWN",
+      "START": "C-UP",
+      "BACK": "C-RIGHT",
+      "LEFTSHOULDER": "L",
+      "RIGHTSHOULDER": "R",
+      "DPUP": "D-UP",
+      "DPDOWN": "D-DOWN",
+      "DPLEFT": "D-LEFT",
+      "DPRIGHT": "D-RIGHT",
+      "GUIDE": "START",
+      "Z": "Z"
+    }
+  },
+  {
+    "name": "XBOXProfile",
+    "layout": "XBox",
+    "inputMap": {
+      "A": "A",
+      "B": "B",
+      "X": "X",
+      "Y": "Y",
+      "START": "START",
+      "BACK": "BACK",
+      "LEFTSHOULDER": "LB",
+      "RIGHTSHOULDER": "RB",
+      "DPUP": "D-UP",
+      "DPDOWN": "D-DOWN",
+      "DPLEFT": "D-LEFT",
+      "DPRIGHT": "D-RIGHT",
+      "GUIDE": "GUIDE"
+    }
+  }
+]

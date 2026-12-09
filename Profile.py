@@ -35,6 +35,15 @@ class ProfileTest(ctk.CTk):
                                                 command=self.profileSelectCallback)
         self.profileSelect.pack(side="left", padx=10)
 
+        # New Profile
+        new_btn = ctk.CTkButton(
+            self.app_bar, 
+            text="New +", 
+            bg_color="#34495e", 
+            fg_color="Gray50"
+        )
+        new_btn.pack(side="right", padx=15, pady=8)
+
         action_btn = ctk.CTkButton(
             self.app_bar, 
             text="Don't Press", 
@@ -56,12 +65,14 @@ class ProfileTest(ctk.CTk):
         self.loadData()
         
     def loadData(self):
+        # Load UI Maps from json
         with open("layouts.json", "r", encoding = "utf-8") as f:
             self.layouts = json.load(f)
+        
+        # Load stored Profiles from JSON
+        with open("Profile/profiles.json", encoding = "utf-8") as j:
+            self.profiles = json.load(j)
 
-        # self.n64Layout = self.layouts.get("N64", {})
-        # self.n64Map = self.n64Layout.get("inputMap", {})
-        # self.n64Buttons = self.n64Layout.get("buttons", {})
         
         # Functions to call after data load
         self.update_frame_bar_ui()
@@ -69,7 +80,7 @@ class ProfileTest(ctk.CTk):
         
     # -- UI Update Functions
     
-    def drawUIMap(self, mapLabel = "N64"):
+    def drawUIMap(self, mapLabel = "N64"): # Gotten from profile.layout
         
         if self.layouts is None:
             print("Create UI Layout: Error reading map data")
@@ -79,8 +90,10 @@ class ProfileTest(ctk.CTk):
             print(f"Create UI Layout: Error drawing selected map -> {mapLabel}" )
 
         self.UIButtons = {}
+        uiMap = self.layouts.get(mapLabel).get("buttons")  # will never throw because of the check above. If mapLabel is not in self.layouts, we have a bigger problem.
+        
         # for button, values in self.n64Buttons.items():
-        for button, values in self.layouts.get(mapLabel).get("buttons").items(): # will never throw because of the check on line 78. If mapLabel is not in self.layouts, we have a bigger problem.
+        for button, values in uiMap.items():
             buttonSize = values.get("size", {})
             pressedImg = ImageTk.PhotoImage(Image.open(self.root_dir + values.get("pressed", {}))
                                             .resize((buttonSize[0], buttonSize[1]))) 
@@ -108,8 +121,11 @@ class ProfileTest(ctk.CTk):
             print("Update UI Bar: Error loading JSON")
             return
             
-        for layout, data in self.layouts.items():
-            profileList.append(layout)
+        # for layout, data in self.layouts.items():
+        #     profileList.append(layout)
+            
+        for profile in self.profiles:
+            profileList.append(profile["name"])
             
         print(profileList)
             
@@ -120,30 +136,22 @@ class ProfileTest(ctk.CTk):
         
     def profileSelectCallback(self, choice):
         print(choice)
-        
-        if choice in self.layouts:
-            self.activeLayout = choice
-            self.drawUIMap(choice)
+        # Choice will be the name of profile, need to get layout from the profile and then self.layouts
+        # NO idea what this means, but it gets the correct profile from the list. 
+        chosenProfile = next((sub for sub in self.profiles if sub['name'] == choice), None)
+
+        print(chosenProfile.get("layout", None))
+
+        chosenLayout = chosenProfile.get("layout", None)
+
+        # if choice in self.layouts:
+        if chosenLayout is not None:
+            self.activeLayout = chosenLayout
+            self.drawUIMap(chosenLayout)
 
         pass
+   
     
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
