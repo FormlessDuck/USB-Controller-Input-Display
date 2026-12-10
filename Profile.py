@@ -524,6 +524,14 @@ class InputHandler:
         # IMPORTANT ------- Listen loop DOES NOT START
         
     def startInputListen(self, context):
+        # Context is the Canvas, Window, or CTk class that is currently controlling input listening.
+        # It should have methods such as 'handleButtonInput()' & 'handleCOntrollerConnected()'
+        # This way, different windows can take control and handle input differently depending on it's own needs. (button highlight on press vs. creating a new mapping)
+        
+        # This would make use of 'Interfaces' (each class has the same methods 'handleButtonInput', etc) & 'Injection' (relevant class is passed in at start and become the target of method calls, property updates, etc.)
+        
+        # InputDisplayCanvas is one such class. We can 'pack' this canvas into any window, call inputListener.startInputListen(self) and it will automatically take control of input reading and highlight buttons on presses.
+        # You can see this in action when you run Profile.py. Both the first window and the 'NewProfileWindow' have InputDisplayCanvas and highlight buttons on press. but not both at the same time.
         self.context = context
         print("InputListener start")
         self.connectController()
@@ -541,7 +549,6 @@ class InputHandler:
                 gamepad = sdl2.SDL_GameControllerGetJoystick(self.standardController)
                 self.activeDevice = sdl2.SDL_JoystickInstanceID(gamepad)
                 name = sdl2.SDL_GameControllerName(self.standardController).decode("utf-8", errors = "ignore")
-                # self.statusLabel.configure(text = f"Connected (Standard): {name}")
                 
                 # New self.context method
                 self.context.handleControllerConnect("standard", name, self.standardController )
@@ -551,7 +558,6 @@ class InputHandler:
                 self.genericController = sdl2.SDL_JoystickOpen(i)
                 self.activeDevice = sdl2.SDL_JoystickInstanceID(self.genericController)
                 name = sdl2.SDL_JoystickName(self.genericController).decode("utf-8", errors = "ignore")
-                # self.statusLabel.configure(text = f"Connected (Generic): {name}")
                 
                 # New self.context method
                 self.context.handleControllerConnect("generic", name, self.genericController )
