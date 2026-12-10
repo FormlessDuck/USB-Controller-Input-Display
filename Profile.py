@@ -103,7 +103,6 @@ class ProfileTest(ctk.CTk):
             buttonID = self.canvas.create_image(buttonX, buttonY, image = unpressedImg, anchor = "center")
             self.UIButtons[button] = [buttonID, unpressedImg, pressedImg]
 
-        # Just left this and can mess with it later
         self.UISticks = {}
         for stick, values in self.layouts.get(mapLabel).get("sticks").items():
             stickSize = values.get("size", {})

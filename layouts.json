@@ -126,88 +126,86 @@
       "A": {
         "pos": [ 305, 165 ],
         "size": [ 48, 48 ],
-        "unpressed": "UIElements/XBox/xbox_button_color_a.png",
-        "pressed": "UIElements/XBox/xbox_button_color_a_outline.png"
+        "pressed": "UIElements/XBox/xbox_button_color_a.png",
+        "unpressed": "UIElements/XBox/xbox_button_color_a_outline.png"
       },
       "B": {
         "pos": [ 340, 130 ],
         "size": [ 48, 48 ],
-        "unpressed": "UIElements/XBox/xbox_button_color_b.png",
-        "pressed": "UIElements/XBox/xbox_button_color_b_outline.png"
+        "pressed": "UIElements/XBox/xbox_button_color_b.png",
+        "unpressed": "UIElements/XBox/xbox_button_color_b_outline.png"
       },
       "X": {
         "pos": [ 270, 130 ],
         "size": [ 48, 48 ],
-        "unpressed": "UIElements/XBox/xbox_button_color_x.png",
-        "pressed": "UIElements/XBox/xbox_button_color_x_outline.png",
+        "pressed": "UIElements/XBox/xbox_button_color_x.png",
+        "unpressed": "UIElements/XBox/xbox_button_color_x_outline.png",
         "note": "copied data from C_LEFT"
       },
       "Y": {
         "pos": [ 305, 95 ],
         "size": [ 48, 48 ],
-        "unpressed": "UIElements/XBox/xbox_button_color_y.png",
-        "pressed": "UIElements/XBox/xbox_button_color_y_outline.png",
+        "pressed": "UIElements/XBox/xbox_button_color_y.png",
+        "unpressed": "UIElements/XBox/xbox_button_color_y_outline.png",
         "note": "copied data from C_DOWN"
       },
       "START": {
         "pos": [ 225, 100 ],
         "size": [ 32, 32 ],
-        "unpressed": "UIElements/XBox/xbox_button_menu.png",
-        "pressed": "UIElements/XBox/xbox_button_menu_outline.png"
+        "pressed": "UIElements/XBox/xbox_button_menu.png",
+        "unpressed": "UIElements/XBox/xbox_button_menu_outline.png"
       },
       "BACK": {
         "pos": [ 160, 100 ],
         "size": [ 32, 32 ],
-        "unpressed": "UIElements/XBox/xbox_button_view.png",
-        "pressed": "UIElements/XBox/xbox_button_view_outline.png"
+        "pressed": "UIElements/XBox/xbox_button_view.png",
+        "unpressed": "UIElements/XBox/xbox_button_view_outline.png"
       },
       "LB": {
         "pos": [ 102, 40 ],
         "size": [ 64, 64 ],
-        "unpressed": "UIElements/XBox/xbox_lb.png",
-        "pressed": "UIElements/XBox/xbox_lb_outline.png"
+        "pressed": "UIElements/XBox/xbox_lb.png",
+        "unpressed": "UIElements/XBox/xbox_lb_outline.png"
       },
       "RB": {
         "pos": [ 285, 40 ],
         "size": [ 64, 64 ],
-        "unpressed": "UIElements/XBox/xbox_rb.png",
-        "pressed": "UIElements/XBox/xbox_rb_outline.png"
+        "pressed": "UIElements/XBox/xbox_rb.png",
+        "unpressed": "UIElements/XBox/xbox_rb_outline.png"
       },
       "D-UP": {
         "pos": [ 120, 190 ],
         "size": [ 96, 96 ],
-        "unpressed": "UIElements/XBox/xbox_dpad_up_outline.png",
-        "pressed": "UIElements/XBox/xbox_dpad_up_outline.png"
+        "pressed": "UIElements/XBox/xbox_dpad_up_outline.png",
+        "unpressed": "UIElements/XBox/xbox_dpad_none.png"
       },
       "D-DOWN": {
         "pos": [ 120, 190 ],
         "size": [ 96, 96 ],
-        "unpressed": "UIElements/XBox/xbox_dpad_down_outline.png",
-        "pressed": "UIElements/XBox/xbox_dpad_up_outline.png"
+        "pressed": "UIElements/XBox/xbox_dpad_down_outline.png",
+        "unpressed": "UIElements/XBox/xbox_dpad_none.png"
       },
       "D-LEFT": {
         "pos": [ 120, 190 ],
         "size": [ 96, 96 ],
-        "unpressed": "UIElements/XBox/xbox_dpad_left_outline.png",
-        "pressed": "UIElements/XBox/xbox_dpad_left_outline.png"
+        "pressed": "UIElements/XBox/xbox_dpad_left_outline.png",
+        "unpressed": "UIElements/XBox/xbox_dpad_none.png"
       },
       "D-RIGHT": {
         "pos": [ 120, 190 ],
         "size": [ 96, 96 ],
-        "unpressed": "UIElements/XBox/xbox_dpad_right_outline.png",
-        "pressed": "UIElements/XBox/xbox_dpad_right_outline.png"
+        "pressed": "UIElements/XBox/xbox_dpad_right_outline.png",
+        "unpressed": "UIElements/XBox/xbox_dpad_none.png"
       },
       "THUMB_BASE_LEFT": {
         "pos": [ 80, 105 ],
         "size": [ 80, 80 ],
-        "unpressed": "UIElements/N64/THUMB_BASE.png",
-        "pressed": "UIElements/N64/THUMB_BASE.png"
+        "unpressed": "UIElements/N64/THUMB_BASE.png"
       },
       "THUMB_BASE_RIGHT": {
         "pos": [ 240, 190 ],
         "size": [ 80, 80 ],
-        "unpressed": "UIElements/N64/THUMB_BASE.png",
-        "pressed": "UIElements/N64/THUMB_BASE.png"
+        "unpressed": "UIElements/N64/THUMB_BASE.png"
       }
     },
     "sticks": {
