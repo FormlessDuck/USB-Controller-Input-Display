@@ -36,7 +36,10 @@
       "DPLEFT": "D-LEFT",
       "DPRIGHT": "D-RIGHT",
       "GUIDE": "START",
-      "Z": "Z"
+      "Z": "Z",
+      "axisAsButton": {
+        "lefttrigger":  "Z"
+      }
     }
   },
   {
