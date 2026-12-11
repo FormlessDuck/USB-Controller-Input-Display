@@ -41,6 +41,12 @@ Handles controller input
 #### DataLoader 
 Reads and saves (WIP) profiles and layouts
 
+## Summary
+
+The MainApp window loads data and starts listening for input. It passes input events to it's relevant child widgets. When a new window is needed and it requires controller input, the MainApp window temporarily gives the new window the InputEvents so that it can handle them how it needs.
+
+---
+
 ### Program Flow
 
 Main app loads data via `dataLoader.loadJsonData()` stored as `self.dataLoader` this is the source of truth for loaded data.
@@ -124,10 +130,6 @@ def on_toplevel_close(self):
 ```
 
 This way, we can pass input listening back and forth between windows. The window can then call the relevant methods of it's child CTkWidgets or whatever logic it needs.
-
-## Summary
-
-The MainApp window loads data and starts listening for input. It passes input events to it's relevant child widgets. When a new window is needed and it requires controller input, the MainApp window temporarily gives the new window the InputEvents so that it can handle then how it needs..
 
 ### TODO
 
