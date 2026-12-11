@@ -63,7 +63,8 @@ Since the Main app window includes the canvas `InputDisplayCanvas`, it starts th
 When the `InputListener` detects a valid event, it will call the relevant methods of the `window`.
 
 - Button Event: `self.window.handleButtonInput(name, isPressed)`
-- Stick Event: `self.window.handleStickInput(axisArr)` _axisArr is a dict of `{ axisName1: value, axisName2: value }_`
+- Stick Event: `self.window.handleStickInput(axisArr)`
+	- _axisArr is a dict of `{ axisName1: value, axisName2: value }`_
 - Controller Events:
 	- `self.window.handleControllerConnect(type: str ('generic'|'standard'), name: str, controller: sdl_controller_obj (joy|gamepad)`
 	- `self.window.handleCloseActiveControllers()`
