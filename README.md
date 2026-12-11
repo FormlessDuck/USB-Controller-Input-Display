@@ -48,7 +48,7 @@ It also does initialization for InputListener: `self.inputHandler = InputListene
 
 CTk widgets (windows, canvas, etc) that need access to layout, profile, or input data should accept args for them in their `__init__`:
 ```python
-class NewCanvas:
+class NewCanvas(ctk.CTkCanvas:
 	def __init__(self, master, dataLoader, inputListener):
 		super().__init__(master=master)
 		self.dataLoader = dataLoader
@@ -124,6 +124,10 @@ def on_toplevel_close(self):
 ```
 
 This way, we can pass input listening back and forth between windows. The window can then call the relevant methods of it's child CTkWidgets or whatever logic it needs.
+
+## Summary
+
+The MainApp window loads data and starts listening for input. It passes input events to it's relevant child widgets. When a new window is needed and it requires controller input, the MainApp window temporarily gives the new window the InputEvents so that it can handle then how it needs..
 
 ### TODO
 
