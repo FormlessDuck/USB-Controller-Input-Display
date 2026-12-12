@@ -10,8 +10,12 @@ class InputDisplayCanvas(ctk.CTkCanvas):
         self.prevButtons = {} # dictionary of previous state of all controller inputs.
         self.dataLoader = dataLoader
         self.inputHandler = inputHandler
+
+        self.statusLabel = ctk.CTkLabel(self, text="Looking for Controller...")
+        self.statusLabel.pack(pady=10)
         
     def handleControllerConnect(self, type, name, controller):
+        self.statusLabel.configure(text = f"Connected ({type}): {name}")
         # Do the thing here like labels, etc
         pass
     

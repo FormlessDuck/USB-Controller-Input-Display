@@ -200,11 +200,13 @@
       "THUMB_BASE_LEFT": {
         "pos": [ 80, 105 ],
         "size": [ 80, 80 ],
+        "pressed": "UIElements/N64/THUMB_BASE.png",
         "unpressed": "UIElements/N64/THUMB_BASE.png"
       },
       "THUMB_BASE_RIGHT": {
         "pos": [ 240, 190 ],
         "size": [ 80, 80 ],
+        "pressed": "UIElements/N64/THUMB_BASE.png",
         "unpressed": "UIElements/N64/THUMB_BASE.png"
       }
     },

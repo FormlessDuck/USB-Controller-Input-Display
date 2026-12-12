@@ -4,7 +4,6 @@ import ctypes
 import sdl2
 import customtkinter as ctk
 from PIL import Image, ImageTk
-from Profile import ProfileTest
 
 class InputDisplay(ctk.CTk):
 

@@ -30,7 +30,7 @@ class InputHandler:
         
     def startInputListen(self, window):
         # Context is the Canvas, Window, or CTk class that is currently controlling input listening.
-        # It should have methods such as 'handleButtonInput()' & 'handleCOntrollerConnected()'
+        # It should have methods such as 'handleButtonInput()' & 'handleControllerConnected()'
         # This way, different windows can take control and handle input differently depending on it's own needs. (button highlight on press vs. creating a new mapping)
         
         # This would make use of 'Interfaces' (each class has the same methods 'handleButtonInput', etc) & 'Injection' (relevant class is passed in at start and become the target of method calls, property updates, etc.)
@@ -122,7 +122,8 @@ class InputHandler:
                 self.window.handleButtonInput(sdl2.SDL_GameControllerGetStringForButton(button).decode("utf-8").upper(), isPressed)
             
             # This block handles N64 controllers specifically, as the Z trigger reads as axis 4, rather than a button. This code reads the axis, and adds the button to the button dict.
-            # some usb adapters poll at lower rates, so a held button, especially one that reads as an analog axis, will dip low for a frame when held. I updated this block to account for that so the button doesnt refire every frame unless i want it to. 
+            # some usb adapters poll at lower rates, so a held button, especially one that reads as an analog axis, will dip low for a frame when held. I updated this block to account for that 
+            # so the button doesnt refire every frame unless i want it to. 
             joy = sdl2.SDL_GameControllerGetJoystick(self.standardController)
             if sdl2.SDL_JoystickNumAxes(joy) > 4:
                 axisVal = sdl2.SDL_JoystickGetAxis(joy, 4)

@@ -54,7 +54,7 @@ It also does initialization for InputListener: `self.inputHandler = InputListene
 
 CTk widgets (windows, canvas, etc) that need access to layout, profile, or input data should accept args for them in their `__init__`:
 ```python
-class NewCanvas(ctk.CTkCanvas:
+class NewCanvas(ctk.CTkCanvas):
 	def __init__(self, master, dataLoader, inputListener):
 		super().__init__(master=master)
 		self.dataLoader = dataLoader
