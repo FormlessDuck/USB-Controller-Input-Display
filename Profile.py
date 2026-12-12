@@ -18,6 +18,11 @@ class MainApp(ctk.CTk):
         self.dataLoader.loadJsonData()
         self.inputHandler = InputHandler()
         
+        defaultProfile = self.dataLoader.getProfile("default")
+        self.activeProfile = defaultProfile
+        
+        # print(defaultProfile)
+        
         self.setupUI()
         
         # NewProfileWindow
@@ -71,7 +76,8 @@ class MainApp(ctk.CTk):
         self.InputDisplayCanvas = InputDisplayCanvas(self, self.dataLoader)
         self.InputDisplayCanvas.pack(side="top", fill="both", expand=True)
         # Get map: default or last used, etc
-        self.InputDisplayCanvas.drawUIMap()
+        
+        self.InputDisplayCanvas.drawUIMap(self.activeProfile.get("layout"))
         
         # Bottom Status bar
         self.status_bar = ctk.CTkFrame(
@@ -134,7 +140,7 @@ class MainApp(ctk.CTk):
             
             # Bind to the 'close' event so we can run code when that happens
             self.newProfileWindow.protocol("WM_DELETE_WINDOW", self.on_toplevel_close)
-            
+            self.newProfileWindow.focus()
         else:
             self.newProfileWindow.focus()  # if window exists focus it
             
@@ -152,8 +158,14 @@ class MainApp(ctk.CTk):
         self.after(16, self.inputHandler.updateLoop)
     
     # Passed off to a child canvs. multiple widgets can be sent inpuit using these though.
-    def handleButtonInput(self, name, isPressed):
-        self.InputDisplayCanvas.updateButtonImage(name, isPressed)
+    def handleButtonInput(self, isPressed = False, rawName = "", mappedName = ""):
+        # Map it since it doesn't happen in InputHandler
+        
+        mappedButton = self.activeProfile["inputMap"].get(rawName)
+        
+
+
+        self.InputDisplayCanvas.updateButtonImage(mappedButton, isPressed)
         
     def handleStickInput(self, axisArr):
         # self.InputDisplayCanvas.updateStickImage(axisArr)

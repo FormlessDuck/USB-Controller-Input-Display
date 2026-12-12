@@ -35,8 +35,6 @@ class InputHandler:
         
         # This would make use of 'Interfaces' (each class has the same methods 'handleButtonInput', etc) & 'Injection' (relevant class is passed in at start and become the target of method calls, property updates, etc.)
         
-        # InputDisplayCanvas is one such class. We can 'pack' this canvas into any window, call inputListener.startInputListen(self) and it will automatically take control of input reading and highlight buttons on presses.
-        # You can see this in action when you run Profile.py. Both the first window and the 'NewProfileWindow' have InputDisplayCanvas and highlight buttons on press. but not both at the same time.
         self.window = window
         print("InputListener start")
         self.connectController()
@@ -119,7 +117,7 @@ class InputHandler:
                 # This should be handled differently since it depends on the profile.inputMap. This raw "GetStringForButton" should be passed and handled by the self.window
                 # buttonName = self.n64Map.get(sdl2.SDL_GameControllerGetStringForButton(button).decode("utf-8").upper())
                 # self.updateButtonImage(buttonName, isPressed)
-                self.window.handleButtonInput(sdl2.SDL_GameControllerGetStringForButton(button).decode("utf-8").upper(), isPressed)
+                self.window.handleButtonInput(isPressed, rawName = sdl2.SDL_GameControllerGetStringForButton(button).decode("utf-8").upper())
             
             # This block handles N64 controllers specifically, as the Z trigger reads as axis 4, rather than a button. This code reads the axis, and adds the button to the button dict.
             # some usb adapters poll at lower rates, so a held button, especially one that reads as an analog axis, will dip low for a frame when held. I updated this block to account for that 
@@ -141,7 +139,7 @@ class InputHandler:
 
                 # buttonName = self.n64Map.get("Z", "Z") # Prob broken for now
                 # self.updateButtonImage(buttonName, zPressed)
-                self.window.handleButtonInput("Z", False)
+                self.window.handleButtonInput(False, rawName = "lefttrigger", mappedName = "Z")
                 
 
         elif self.genericController:
@@ -157,7 +155,7 @@ class InputHandler:
                 isPressed = bool(sdl2.SDL_GameControllerGetButton(self.standardController, button)) # WONT WORK - needs to be Joystick function with self.genericController
                 buttonName = self.n64Map.get(sdl2.SDL_GameControllerGetStringForButton(button).decode("utf-8").upper())
                 # self.updateButtonImage(buttonName, isPressed)
-                self.window.handleButtonInput(buttonName, isPressed)
+                self.window.handleButtonInput(isPressed, mappedName = buttonName)
 
             # This wont work for generic since it attempts to get Joystick reference from a SDtandard controller
             # joy = sdl2.SDL_GameControllerGetJoystick(self.standardController)
@@ -178,7 +176,7 @@ class InputHandler:
             
                 buttonName = self.n64Map.get("Z", "Z")
                 # self.updateButtonImage(buttonName, zPressed)
-                self.window.handleButtonInput(buttonName, isPressed)
+                self.window.handleButtonInput(False, rawName = "lefttrigger", mappedName = "Z")
         
         # waits for 16 ms before calling the loop again. results in approx. 60 fps update time
         # Moved to being handled by the calling class        
@@ -199,3 +197,21 @@ class InputHandler:
             zPressed = self.prevButtons.get("Z", False)
             
         return zPressed
+    
+    def getControllerGUUID(self, controller):
+        guuid = "Undetected"
+        joy = None
+        
+        if isinstance(controller, ctypes.POINTER(sdl2.SDL_GameController)):
+            joy = sdl2.SDL_GameControllerGetJoystick(controller)
+        elif isinstance(controller, ctypes.POINTER(sdl2.SDL_Joystick)):
+            joy = controller
+
+        guid = sdl2.SDL_JoystickGetGUID(joy)
+        guid_buf = ctypes.create_string_buffer(33)
+        sdl2.SDL_JoystickGetGUIDString(guid, guid_buf, 33)
+        guid_str = guid_buf.value.decode("utf-8")
+
+        guuid = guid_str
+            
+        return guuid

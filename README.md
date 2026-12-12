@@ -97,7 +97,7 @@ The main app window and `NewProfileWindow` each implement these methods. They pa
 
 This setup allows us to control which window is consuming the input, when to listen, and what to do with it. Multiple CTkWidgets (custom ones included) within a window can receive input by adding the methods inside the window's `handle*Input()` methods.
 ```python
-	def handleButtonInput(self, name, isPressed):
+	def handleButtonInput(self, isPressed = False, rawName = "", mappedName = ""):
         self.InputDisplayCanvas.updateButtonImage(name, isPressed) # The canvas that highlights buttons
 		# self.someOtherWidget.updateButtonCount(name, 'add') # some other widget with a button counter in this same window
 ```

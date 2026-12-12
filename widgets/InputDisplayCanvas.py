@@ -4,11 +4,14 @@ from PIL import Image, ImageTk
 
 
 class InputDisplayCanvas(ctk.CTkCanvas):
-    def __init__(self, master, dataLoader):
-        super().__init__(master=master, bg="Gray25")
+    def __init__(self, master, dataLoader, width = 400, height = 300, **kwargs, ):
+        super().__init__(master, width=width, height=height, **kwargs)
+
+        self.configure(bg="Gray25")
 
         self.prevButtons = {} # dictionary of previous state of all controller inputs.
         self.dataLoader = dataLoader
+        
 
         # Moved outside of the canvas so it doesnt mess with the button layout. It is at the bottom of the Window now.
         # self.statusLabel = ctk.CTkLabel(self, text="Looking for Controller...")
