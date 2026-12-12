@@ -71,7 +71,7 @@ class NewProfileWindow(ctk.CTkToplevel):
 
         self.form_frame.grid_rowconfigure(5, weight=1)
 
-        self.InputDisplayCanvas = InputDisplayCanvas(self.form_frame, self.dataLoader, self.inputHandler)
+        self.InputDisplayCanvas = InputDisplayCanvas(self.form_frame, self.dataLoader)
         self.InputDisplayCanvas.grid(row=5, rowspan=2,  column=0, columnspan=6, padx=20, pady=(15,10), sticky="nesw")
         self.InputDisplayCanvas.drawUIMap()
 

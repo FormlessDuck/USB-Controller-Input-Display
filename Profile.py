@@ -68,24 +68,25 @@ class MainApp(ctk.CTk):
         action_btn.pack(side="right", padx=15, pady=8)
 
         
-        self.InputDisplayCanvas = InputDisplayCanvas(self, self.dataLoader, self.inputHandler)
+        self.InputDisplayCanvas = InputDisplayCanvas(self, self.dataLoader)
         self.InputDisplayCanvas.pack(side="top", fill="both", expand=True)
+        # Get map: default or last used, etc
         self.InputDisplayCanvas.drawUIMap()
         
         # Bottom Status bar
         self.status_bar = ctk.CTkFrame(
             self,
-            height = 45,
-            bg_color = "Gray35"
+            height = 25,
+            bg_color = "Gray25"
         )
-        self.app_bar.pack(side="top", fill="x")
+        self.status_bar.pack(side="top", fill="x")
         
         self.status_controllerLabel = ctk.CTkLabel(
                 self.status_bar,
-                height = 45,
-                bg_color="Gray65"
+                text="Looking for Controller..."
             )
-        self.status_controllerLabel.pack(side="left", padx=10)
+        self.status_controllerLabel.pack(side="left", padx="10")
+        # self.status_controllerLabel = ctk.CTkLabel(self, text="Looking for Controller...")
         
         
     #  -- UI Update Functions
@@ -160,6 +161,7 @@ class MainApp(ctk.CTk):
         
     def handleControllerConnect(self, type, name, controller):
         self.InputDisplayCanvas.handleControllerConnect(type, name, controller)
+        self.status_controllerLabel.configure(text = f"Connected ({type}): {name}")
         pass
         
     def handleCloseActiveControllers(self):

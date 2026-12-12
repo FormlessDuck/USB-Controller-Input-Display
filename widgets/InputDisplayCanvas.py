@@ -4,18 +4,18 @@ from PIL import Image, ImageTk
 
 
 class InputDisplayCanvas(ctk.CTkCanvas):
-    def __init__(self, master, dataLoader, inputHandler):
+    def __init__(self, master, dataLoader):
         super().__init__(master=master, bg="Gray25")
 
         self.prevButtons = {} # dictionary of previous state of all controller inputs.
         self.dataLoader = dataLoader
-        self.inputHandler = inputHandler
 
-        self.statusLabel = ctk.CTkLabel(self, text="Looking for Controller...")
-        self.statusLabel.pack(pady=10)
+        # Moved outside of the canvas so it doesnt mess with the button layout. It is at the bottom of the Window now.
+        # self.statusLabel = ctk.CTkLabel(self, text="Looking for Controller...")
+        # self.statusLabel.pack(pady=10)
         
     def handleControllerConnect(self, type, name, controller):
-        self.statusLabel.configure(text = f"Connected ({type}): {name}")
+        # self.statusLabel.configure(text = f"Connected ({type}): {name}")
         # Do the thing here like labels, etc
         pass
     
@@ -59,8 +59,6 @@ class InputDisplayCanvas(ctk.CTkCanvas):
             stickID = self.create_image(stickX, stickY, image = stickImg, anchor = "center")
             self.UISticks[stick] = [stickID, stickImg]
             
-        # If we should start the input listening, do so after map is drawn
-        self.startInputListen()    
             
     # UI feedback for buttons
     def updateButtonImage(self, button, isPressed):
