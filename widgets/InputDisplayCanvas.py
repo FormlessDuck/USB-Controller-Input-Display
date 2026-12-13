@@ -66,12 +66,22 @@ class InputDisplayCanvas(ctk.CTkCanvas):
         self.UITriggers = {}
         for trigger, values in self.activeLayout.get("triggers").items():
             triggerSize = values.get("size", {})
+
+            # self.triggerHeight = triggerSize[1]
+            # self.triggerWidth = triggerSize[0]
+
+            # self.pressedPil = Image.open(values.get("pressed", {})).resize((self.triggerWidth, self.triggerHeight))
+            # self.unpressedPil = Image.open(values.get("unpressed", {})).resize((self.triggerWidth, self.triggerHeight))
+
+            # self.pressedImg = ImageTk.PhotoImage(self.pressedPil)
+            # self.unpressedImg = ImageTk.PhotoImage(self.unpressedPil)
             pressedImg = ImageTk.PhotoImage(Image.open(values.get("pressed", {}))
                                              .resize((triggerSize[0], triggerSize[1])))
             unpressedImg = ImageTk.PhotoImage(Image.open(values.get("unpressed", {}))
                                                .resize((triggerSize[0], triggerSize[1])))
             triggerX, triggerY = values.get("pos", {})
             triggerID = self.create_image(triggerX, triggerY, image = unpressedImg, anchor = "center")
+            # self.fillID = self.create_image(triggerX, triggerY, image = pressedImg, anchor = "center")
             self.UITriggers[trigger] = [triggerID, unpressedImg, pressedImg]
    
     # UI feedback for buttons
@@ -113,13 +123,45 @@ class InputDisplayCanvas(ctk.CTkCanvas):
 
         if axisDict["lefttrigger"] != self.prevAxis.get("lefttrigger", 0.0):
             triggerID = self.UITriggers.get("left", [None])[0]
+            # fillID = self.UITriggers.get("left", [None])[2]
             if triggerID is not None:
+                
+                # if axisDict["lefttrigger"] <= 0.01:
+                #     self.itemconfig(fillID, state = "hidden")
+                #     return
+
+                # self.itemconfig(fillID, state = "normal")
+
+                # cropHeight = int(self.triggerHeight * axisDict["lefttrigger"])
+                # top = self.triggerHeight - cropHeight
+
+                # croppedImg = self.pressedPil.crop((0, top, self.triggerWidth, self.triggerHeight))
+
+                # newImg = ImageTk.PhotoImage(croppedImg)
+                # self.itemconfig(self.fillID, image = newImg)
+                # self.coords(self.fillID, 0, top)
                 newImg = self.UITriggers["left"][2] if axisDict["lefttrigger"] > 0.0 else self.UITriggers["left"][1]
                 self.itemconfig(triggerID, image = newImg)
 
         if axisDict["righttrigger"] != self.prevAxis.get("righttrigger", 0.0):
             triggerID = self.UITriggers.get("right", [None])[0]
+            # fillID = self.UITriggers.get("right", [None])[2]
             if triggerID is not None:
+                
+                # if axisDict["righttrigger"] <= 0.01:
+                #     self.itemconfig(self.fillID, state = "hidden")
+                #     return
+                
+                # self.itemconfig(self.fillID, state = "normal")
+                
+                # cropHeight = int(self.triggerHeight * axisDict["righttrigger"])
+                # top = self.triggerHeight - cropHeight
+                
+                # croppedImg = self.pressedPil.crop((0, top, self.triggerWidth, self.triggerHeight))
+                
+                # newImg = ImageTk.PhotoImage(croppedImg)
+                # self.itemconfig(self.fillID, image = newImg)
+                # self.coords(self.fillID, 0, top)
                 newImg = self.UITriggers["right"][2] if axisDict["righttrigger"] > 0.0 else self.UITriggers["right"][1]
                 self.itemconfig(triggerID, image = newImg)
 
