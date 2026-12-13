@@ -142,7 +142,7 @@ Since i moved it to a dict of axis vals, i haven't spent time to get it working 
 # leftTrigger = sdl2.SDL_GameControllerGetAxis(self.standardController, sdl2.SDL_CONTROLLER_AXIS_TRIGGERLEFT) / 32767.0
 # rightTrigger = sdl2.SDL_GameControllerGetAxis(self.standardController, sdl2.SDL_CONTROLLER_AXIS_TRIGGERRIGHT) / 32767.0
 
-# self.updateStickImage(leftX, leftY)
+# self.updateAxisImage(leftX, leftY)
 ```
 `lefttrigger` is axis 4 (your controller's Z). Since the reading of axisN as a button depends on the mapping, this conversion should be done *outside* of the `InputListener`.
 

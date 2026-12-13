@@ -74,7 +74,7 @@ class MainApp(ctk.CTk):
 
         
         self.InputDisplayCanvas = InputDisplayCanvas(self, self.dataLoader)
-        self.InputDisplayCanvas.pack(side="top", fill="both", expand=True)
+        self.InputDisplayCanvas.pack(pady = 10, padx = 10)
         # Get map: default or last used, etc
         
         self.InputDisplayCanvas.drawUIMap(self.activeProfile.get("layout"))
@@ -85,7 +85,7 @@ class MainApp(ctk.CTk):
             height = 25,
             bg_color = "Gray25"
         )
-        self.status_bar.pack(side="top", fill="x")
+        self.status_bar.pack(side="bottom", fill="x")
         
         self.status_controllerLabel = ctk.CTkLabel(
                 self.status_bar,
@@ -163,12 +163,10 @@ class MainApp(ctk.CTk):
         
         mappedButton = self.activeProfile["inputMap"].get(rawName)
         
-
-
         self.InputDisplayCanvas.updateButtonImage(mappedButton, isPressed)
         
     def handleStickInput(self, axisArr):
-        # self.InputDisplayCanvas.updateStickImage(axisArr)
+        self.InputDisplayCanvas.updateAxisImage(axisArr)
         pass
         
     def handleControllerConnect(self, type, name, controller):
@@ -177,7 +175,7 @@ class MainApp(ctk.CTk):
         pass
         
     def handleCloseActiveControllers(self):
-        self.InputDisplayCanvas.handleCloseActiveControllers()
+        self.InputDisplayCanvas.handleCloseActiveControllers() 
 
 
 
@@ -185,7 +183,7 @@ class MainApp(ctk.CTk):
         t_minus = "Self-destruct in: "
         print(t_minus)
 
-        x = 10
+        x = 11 
         while x > 0:
             t_minus = f"T-minus {x}..."
             print(t_minus)

@@ -4,12 +4,13 @@ from PIL import Image, ImageTk
 
 
 class InputDisplayCanvas(ctk.CTkCanvas):
-    def __init__(self, master, dataLoader, width = 400, height = 300, **kwargs, ):
-        super().__init__(master, width=width, height=height, **kwargs)
+    def __init__(self, master, dataLoader, width = 400, height = 300, highlightthickness = 1, **kwargs, ):
+        super().__init__(master, width=width, height=height, highlightthickness = highlightthickness, **kwargs)
 
         self.configure(bg="Gray25")
 
         self.prevButtons = {} # dictionary of previous state of all controller inputs.
+        self.prevAxis = {}
         self.dataLoader = dataLoader
         
 
@@ -61,8 +62,18 @@ class InputDisplayCanvas(ctk.CTkCanvas):
             stickX, stickY = values.get("center", {})
             stickID = self.create_image(stickX, stickY, image = stickImg, anchor = "center")
             self.UISticks[stick] = [stickID, stickImg]
-            
-            
+
+        self.UITriggers = {}
+        for trigger, values in self.activeLayout.get("triggers").items():
+            triggerSize = values.get("size", {})
+            pressedImg = ImageTk.PhotoImage(Image.open(values.get("pressed", {}))
+                                             .resize((triggerSize[0], triggerSize[1])))
+            unpressedImg = ImageTk.PhotoImage(Image.open(values.get("unpressed", {}))
+                                               .resize((triggerSize[0], triggerSize[1])))
+            triggerX, triggerY = values.get("pos", {})
+            triggerID = self.create_image(triggerX, triggerY, image = unpressedImg, anchor = "center")
+            self.UITriggers[trigger] = [triggerID, unpressedImg, pressedImg]
+   
     # UI feedback for buttons
     def updateButtonImage(self, button, isPressed):
         wasPressed = self.prevButtons.get(button, False)
@@ -75,19 +86,56 @@ class InputDisplayCanvas(ctk.CTkCanvas):
         self.prevButtons[button] = isPressed
 
     # UI Feedback for sticks
-    def updateStickImage(self, axisArr, a):
-        
-        pass
+    def updateAxisImage(self, axisDict):
+        if (axisDict["leftX"], axisDict["leftY"]) != (self.prevAxis.get("leftX", (0.0, 0.0)), self.prevAxis.get("leftY", (0.0, 0.0))):
+            stickID = self.UISticks.get("left", [None])[0]
+            if stickID is not None:
+                stickCenter = self.activeLayout.get("sticks").get("left").get("center", {})
+                maxOffset = self.activeLayout.get("sticks").get("left").get("MAX_OFFSET", {})
+                x, y = stickCenter
+                self.coords(
+                    stickID, 
+                    x + (axisDict["leftX"] * maxOffset),
+                    y + (axisDict["leftY"] * maxOffset)
+                )
+
+        if (axisDict["rightX"], axisDict["rightY"]) != (self.prevAxis.get("rightX", (0.0, 0.0)), self.prevAxis.get("rightY", (0.0, 0.0))):
+            stickID = self.UISticks.get("right", [None])[0]
+            if stickID is not None:
+                stickCenter = self.activeLayout.get("sticks").get("right").get("center", {})
+                maxOffset = self.activeLayout.get("sticks").get("right").get("MAX_OFFSET", {})
+                x, y = stickCenter
+                self.coords(
+                    stickID, 
+                    x + (axisDict["rightX"] * maxOffset),
+                    y + (axisDict["rightY"] * maxOffset)
+                )
+
+        if axisDict["lefttrigger"] != self.prevAxis.get("lefttrigger", 0.0):
+            triggerID = self.UITriggers.get("left", [None])[0]
+            if triggerID is not None:
+                newImg = self.UITriggers["left"][2] if axisDict["lefttrigger"] > 0.0 else self.UITriggers["left"][1]
+                self.itemconfig(triggerID, image = newImg)
+
+        if axisDict["righttrigger"] != self.prevAxis.get("righttrigger", 0.0):
+            triggerID = self.UITriggers.get("right", [None])[0]
+            if triggerID is not None:
+                newImg = self.UITriggers["right"][2] if axisDict["righttrigger"] > 0.0 else self.UITriggers["right"][1]
+                self.itemconfig(triggerID, image = newImg)
+
+        self.prevAxis = axisDict
+
+
 
         # for stickName, values in self.activeLayout.get("sticks").items():
         #     if "
             
-    # def updateStickImage(self, leftX, leftY):
-    #     if (leftX, leftY) != self.prevStick:
+    # def updateAxisImage(self, leftX, leftY):
+    #     if (leftX, leftY) != self.prevAxis:
     #         x, y = self.stickCenter
     #         self.canvas.coords(
     #             self.stickId, 
     #             x + (leftX * self.MAX_OFFSET),
     #             y + (leftY * self.MAX_OFFSET)
     #         )
-    #         self.prevStick = (leftX, leftY)
+    #         self.prevAxis = (leftX, leftY)
