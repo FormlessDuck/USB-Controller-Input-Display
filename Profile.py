@@ -48,10 +48,14 @@ class MainApp(ctk.CTk):
         )
         self.title_label.pack(side="left", padx=15)
         
-        self.profileSelect = ctk.CTkOptionMenu(self.app_bar, 
-                                               values=["None"],
-                                                command=self.profileSelectCallback)
+        self.profileSelect = ctk.CTkButton(
+            self.app_bar,
+            text="Select Profile  v",
+            command=self.toggleProfileMenu
+        )
         self.profileSelect.pack(side="left", padx=10)
+        self.profileMenu = ctk.CTkFrame(self, corner_radius=6, border_width=1)
+        self._profileMenuBindingId = None
 
         # New Profile
         new_btn = ctk.CTkButton(
@@ -111,17 +115,31 @@ class MainApp(ctk.CTk):
         for profile in self.dataLoader.profiles:
             profileList.append(profile["name"])
             
-        self.profileSelect.configure(values = profileList)
-        self.profileSelect.set(profileList[0])
+        self.profileSelect.configure(text=f"{profileList[0]}  v")
+        for child in self.profileMenu.winfo_children():
+            child.destroy()
+
+        for profileName in profileList:
+            option = ctk.CTkButton(
+                self.profileMenu,
+                text=profileName,
+                anchor="w",
+                height=32,
+                fg_color="transparent",
+                command=lambda name=profileName: self.profileSelectCallback(name)
+            )
+            option.pack(fill="x", padx=4, pady=2)
         
     # -- UI Event Callbacks
         
     # Profile Select dropdown event
     def profileSelectCallback(self, choice):
+        self.closeProfileMenu()
         chosenProfileWhichDoesntBreakMyBrain = self.dataLoader.getProfile(choice)
 
         chosenProfile = chosenProfileWhichDoesntBreakMyBrain # Rename the var
         self.activeProfile = chosenProfile
+        self.profileSelect.configure(text=f"{choice}  v")
 
         chosenLayout = chosenProfile.get("layout", None)
 
@@ -131,6 +149,37 @@ class MainApp(ctk.CTk):
             self.InputDisplayCanvas.drawUIMap(chosenLayout)
 
         pass
+
+    def toggleProfileMenu(self):
+        if self.profileMenu.winfo_manager():
+            self.closeProfileMenu()
+            return
+
+        x = self.app_bar.winfo_rootx() - self.winfo_rootx() + self.profileSelect.winfo_x()
+        y = self.app_bar.winfo_rooty() - self.winfo_rooty() + self.app_bar.winfo_height()
+        self.profileMenu.configure(width=self.profileSelect.winfo_width())
+        self.profileMenu.place(x=x, y=y)
+        self.profileMenu.lift()
+        self._profileMenuBindingId = self.bind(
+            "<Button-1>",
+            self.closeProfileMenuOnOutsideClick,
+            add="+"
+        )
+
+    def closeProfileMenuOnOutsideClick(self, event):
+        widget = event.widget
+        while widget is not None:
+            if widget is self.profileMenu or widget is self.profileSelect:
+                return
+            widget = getattr(widget, "master", None)
+
+        self.closeProfileMenu()
+
+    def closeProfileMenu(self):
+        self.profileMenu.place_forget()
+        if self._profileMenuBindingId is not None:
+            self.unbind("<Button-1>", self._profileMenuBindingId)
+            self._profileMenuBindingId = None
    
     # New profile btn press - open window
     def openNewProfileWindow(self):
