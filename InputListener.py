@@ -5,7 +5,12 @@ import ctypes
 
 class InputHandler:
     def __init__(self):
-        sdl2.SDL_Init(sdl2.SDL_INIT_JOYSTICK | sdl2.SDL_INIT_GAMECONTROLLER)
+        sdl2.SDL_SetHint(sdl2.SDL_HINT_JOYSTICK_THREAD, b"1")
+        sdl2.SDL_SetHint(sdl2.SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, b"1")
+        
+        if sdl2.SDL_Init(sdl2.SDL_INIT_GAMECONTROLLER | sdl2.SDL_INIT_JOYSTICK) != 0:
+            error = sdl2.SDL_GetError().decode("utf-8")
+            raise RuntimeError(f"SDL_Init failed: {error}")
         
         self.standardController = None # For use with standard controllers, i.e, XBox, Playstation, Switch
         self.genericController = None #For use with generic gamepads that use raw usb data
