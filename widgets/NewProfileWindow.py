@@ -119,7 +119,6 @@ class NewProfileWindow(ctk.CTkToplevel):
         # )
         # self.submit_btn.grid(row=9, column=0, columnspan=2, padx=20, pady=(5, 20), sticky="ew")
 
-    
     #UI Events
     
     def customLayoutToggle(self):
@@ -174,7 +173,7 @@ class NewProfileWindow(ctk.CTkToplevel):
         
         
     def handleStickInput(self, axisArr):
-        # self.InputDisplayCanvas.updateStickImage(axisArr)
+        # self.InputDisplayCanvas.updateAxisImage(axisArr)
         pass
         
     def handleControllerConnect(self, type, name, controller):
@@ -189,6 +188,7 @@ class NewProfileWindow(ctk.CTkToplevel):
             fg_color="Gray45", 
             height=6
             )
+        
         self.canvas_hint.grid(row=10, column=0, columnspan=2, padx=(30,30), pady=(10,10), sticky="ew")
         
         # Reshow the controller info frame on connection

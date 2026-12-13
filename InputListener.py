@@ -10,6 +10,7 @@ class InputHandler:
         self.standardController = None # For use with standard controllers, i.e, XBox, Playstation, Switch
         self.genericController = None #For use with generic gamepads that use raw usb data
         self.activeDevice = None # Id of connected controller
+        self.reconnect_after_id = None
         
         self.axis_enums = {
                 "leftX": sdl2.SDL_CONTROLLER_AXIS_LEFTX,
@@ -41,8 +42,9 @@ class InputHandler:
         self.updateLoop()
         
         
-    def connectController(self):
-        self.closeActive(self.window)
+    def connectController(self, close_current=True):
+        if close_current:
+            self.closeActive(self.window)
         
         # TODO remove label reference and call method of injected class (self.window)
         # This 
@@ -80,6 +82,15 @@ class InputHandler:
         
         self.window.handleCloseActiveControllers() # New 
         # self.prevButtons.clear()    
+
+    def reconnectController(self):
+        self.reconnect_after_id = None
+        if self.activeDevice is None:
+            self.connectController(close_current=False)
+
+    def scheduleControllerReconnect(self):
+        if self.reconnect_after_id is None:
+            self.reconnect_after_id = self.window.after(100, self.reconnectController)
         
     def updateLoop(self): # Input polling loop
         
@@ -88,15 +99,14 @@ class InputHandler:
         while sdl2.SDL_PollEvent(ctypes.byref(event)) != 0:
             if event.type == sdl2.SDL_JOYDEVICEADDED and self.activeDevice is None:
                 print("devadd")
-                self.connectController()
+                self.scheduleControllerReconnect()
             elif event.type == sdl2.SDL_JOYDEVICEREMOVED and event.jdevice.which == self.activeDevice:
                 print("devremoved")
-                self.connectController()
+                self.closeActive(self.window)
+                self.scheduleControllerReconnect()
 
         if self.standardController:
             
-            
-
             axis_values = {}
 
             for label, axis in self.axis_enums.items():
@@ -108,7 +118,7 @@ class InputHandler:
             # leftTrigger = sdl2.SDL_GameControllerGetAxis(self.standardController, sdl2.SDL_CONTROLLER_AXIS_TRIGGERLEFT) / 32767.0
             # rightTrigger = sdl2.SDL_GameControllerGetAxis(self.standardController, sdl2.SDL_CONTROLLER_AXIS_TRIGGERRIGHT) / 32767.0
 
-            # self.updateStickImage(leftX, leftY)
+            # self.updateAxisImage(leftX, leftY)
             self.window.handleStickInput(axis_values)
 
             for button in range(sdl2.SDL_CONTROLLER_BUTTON_MAX):
@@ -142,41 +152,41 @@ class InputHandler:
                 self.window.handleButtonInput(False, rawName = "lefttrigger", mappedName = "Z")
                 
 
-        elif self.genericController:
-            numButtons = sdl2.SDL_JoystickNumButtons(self.genericController)
+        # elif self.genericController:
+        #     numButtons = sdl2.SDL_JoystickNumButtons(self.genericController)
 
-            if sdl2.SDL_JoystickNumAxes(self.genericController) >= 2:
-                # leftX = sdl2.SDL_JoystickGetAxis(self.genericController, 0) /32767.0
-                # leftY = sdl2.SDL_JoystickGetAxis(self.genericController, 1) / 32767.0
-                for label, axis in self.axis_enums.items():
-                    axis_values[label] = sdl2.SDL_GameControllerGetAxis(self.genericController, axis) / 32767.0
+        #     if sdl2.SDL_JoystickNumAxes(self.genericController) >= 2:
+        #         # leftX = sdl2.SDL_JoystickGetAxis(self.genericController, 0) /32767.0
+        #         # leftY = sdl2.SDL_JoystickGetAxis(self.genericController, 1) / 32767.0
+        #         for label, axis in self.axis_enums.items():
+        #             axis_values[label] = sdl2.SDL_GameControllerGetAxis(self.genericController, axis) / 32767.0
 
-            for button in range(numButtons):
-                isPressed = bool(sdl2.SDL_GameControllerGetButton(self.standardController, button)) # WONT WORK - needs to be Joystick function with self.genericController
-                buttonName = self.n64Map.get(sdl2.SDL_GameControllerGetStringForButton(button).decode("utf-8").upper())
-                # self.updateButtonImage(buttonName, isPressed)
-                self.window.handleButtonInput(isPressed, mappedName = buttonName)
+        #     for button in range(numButtons):
+        #         isPressed = bool(sdl2.SDL_GameControllerGetButton(self.standardController, button)) # WONT WORK - needs to be Joystick function with self.genericController
+        #         buttonName = self.n64Map.get(sdl2.SDL_GameControllerGetStringForButton(button).decode("utf-8").upper())
+        #         # self.updateButtonImage(buttonName, isPressed)
+        #         self.window.handleButtonInput(isPressed, mappedName = buttonName)
 
-            # This wont work for generic since it attempts to get Joystick reference from a SDtandard controller
-            # joy = sdl2.SDL_GameControllerGetJoystick(self.standardController)
-            # if sdl2.SDL_JoystickNumAxes(joy) > 4:
-            if sdl2.SDL_JoystickNumAxes(self.genericController) > 4: # This corresponds to AXIS 4 which is LEFTTRIGGER. it will be present in `axis_values` as `lefttrigger`. However, in the dict, it has already been normalized
-                axisVal = sdl2.SDL_JoystickGetAxis(joy, 4) # Z axis (as button)
+        #     # This wont work for generic since it attempts to get Joystick reference from a SDtandard controller
+        #     # joy = sdl2.SDL_GameControllerGetJoystick(self.standardController)
+        #     # if sdl2.SDL_JoystickNumAxes(joy) > 4:
+        #     if sdl2.SDL_JoystickNumAxes(self.genericController) > 4: # This corresponds to AXIS 4 which is LEFTTRIGGER. it will be present in `axis_values` as `lefttrigger`. However, in the dict, it has already been normalized
+        #         axisVal = sdl2.SDL_JoystickGetAxis(joy, 4) # Z axis (as button)
                 
-                # zPressed = self.handleTriggerAsButton(axisVal) # Using method
+        #         # zPressed = self.handleTriggerAsButton(axisVal) # Using method
             
-                # if axisVal > 16000:
-                #     self.zLow = 0
-                #     zPressed = True
-                # elif axisVal < 8000:
-                #     self.zLow = getattr(self, "zLow", 0) + 1
-                #     zPressed = self.prevButtons.get("Z", False) if self.zLow < 2 else False
-                # else:
-                #     zPressed = self.prevButtons.get("Z", False)
+        #         # if axisVal > 16000:
+        #         #     self.zLow = 0
+        #         #     zPressed = True
+        #         # elif axisVal < 8000:
+        #         #     self.zLow = getattr(self, "zLow", 0) + 1
+        #         #     zPressed = self.prevButtons.get("Z", False) if self.zLow < 2 else False
+        #         # else:
+        #         #     zPressed = self.prevButtons.get("Z", False)
             
-                buttonName = self.n64Map.get("Z", "Z")
-                # self.updateButtonImage(buttonName, zPressed)
-                self.window.handleButtonInput(False, rawName = "lefttrigger", mappedName = "Z")
+        #         buttonName = self.n64Map.get("Z", "Z")
+        #         # self.updateButtonImage(buttonName, zPressed)
+        #         self.window.handleButtonInput(False, rawName = "lefttrigger", mappedName = "Z")
         
         # waits for 16 ms before calling the loop again. results in approx. 60 fps update time
         # Moved to being handled by the calling class        

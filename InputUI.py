@@ -72,7 +72,7 @@ class InputDisplay(ctk.CTk):
 
         self.prevButtons[button] = isPressed
 
-    def updateStickImage(self, leftX, leftY):
+    def updateAxisImage(self, leftX, leftY):
         if (leftX, leftY) != self.prevStick:
             x, y = self.stickCenter
             self.canvas.coords(
@@ -128,7 +128,7 @@ class InputDisplay(ctk.CTk):
             leftTrigger = sdl2.SDL_GameControllerGetAxis(self.standardController, sdl2.SDL_CONTROLLER_AXIS_TRIGGERLEFT) / 32767.0
             rightTrigger = sdl2.SDL_GameControllerGetAxis(self.standardController, sdl2.SDL_CONTROLLER_AXIS_TRIGGERRIGHT) / 32767.0
 
-            self.updateStickImage(leftX, leftY)
+            self.updateAxisImage(leftX, leftY)
 
             for button in range(sdl2.SDL_CONTROLLER_BUTTON_MAX):
                 isPressed = bool(sdl2.SDL_GameControllerGetButton(self.standardController, button))

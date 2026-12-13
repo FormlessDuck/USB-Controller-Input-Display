@@ -102,6 +102,7 @@
         "image": "UIElements/N64/THUMB_STICK.png"
       }
     },
+    "triggers": {},
     "inputMap": {
       "A": "B",
       "B": "A",
@@ -124,87 +125,87 @@
     "background": "",
     "buttons": {
       "A": {
-        "pos": [ 305, 165 ],
+        "pos": [ 315, 165 ],
         "size": [ 48, 48 ],
         "pressed": "UIElements/XBox/xbox_button_color_a.png",
         "unpressed": "UIElements/XBox/xbox_button_color_a_outline.png"
       },
       "B": {
-        "pos": [ 340, 130 ],
+        "pos": [ 350, 130 ],
         "size": [ 48, 48 ],
         "pressed": "UIElements/XBox/xbox_button_color_b.png",
         "unpressed": "UIElements/XBox/xbox_button_color_b_outline.png"
       },
       "X": {
-        "pos": [ 270, 130 ],
+        "pos": [ 280, 130 ],
         "size": [ 48, 48 ],
         "pressed": "UIElements/XBox/xbox_button_color_x.png",
         "unpressed": "UIElements/XBox/xbox_button_color_x_outline.png",
         "note": "copied data from C_LEFT"
       },
       "Y": {
-        "pos": [ 305, 95 ],
+        "pos": [ 315, 95 ],
         "size": [ 48, 48 ],
         "pressed": "UIElements/XBox/xbox_button_color_y.png",
         "unpressed": "UIElements/XBox/xbox_button_color_y_outline.png",
         "note": "copied data from C_DOWN"
       },
       "START": {
-        "pos": [ 225, 100 ],
+        "pos": [ 235, 100 ],
         "size": [ 32, 32 ],
         "pressed": "UIElements/XBox/xbox_button_menu.png",
         "unpressed": "UIElements/XBox/xbox_button_menu_outline.png"
       },
       "BACK": {
-        "pos": [ 160, 100 ],
+        "pos": [ 170, 100 ],
         "size": [ 32, 32 ],
         "pressed": "UIElements/XBox/xbox_button_view.png",
         "unpressed": "UIElements/XBox/xbox_button_view_outline.png"
       },
       "LB": {
-        "pos": [ 102, 40 ],
+        "pos": [ 112, 40 ],
         "size": [ 64, 64 ],
         "pressed": "UIElements/XBox/xbox_lb.png",
         "unpressed": "UIElements/XBox/xbox_lb_outline.png"
       },
       "RB": {
-        "pos": [ 285, 40 ],
+        "pos": [ 295, 40 ],
         "size": [ 64, 64 ],
         "pressed": "UIElements/XBox/xbox_rb.png",
         "unpressed": "UIElements/XBox/xbox_rb_outline.png"
       },
       "D-UP": {
-        "pos": [ 120, 190 ],
+        "pos": [ 130, 190 ],
         "size": [ 96, 96 ],
         "pressed": "UIElements/XBox/xbox_dpad_up_outline.png",
         "unpressed": "UIElements/XBox/xbox_dpad_none.png"
       },
       "D-DOWN": {
-        "pos": [ 120, 190 ],
+        "pos": [ 130, 190 ],
         "size": [ 96, 96 ],
         "pressed": "UIElements/XBox/xbox_dpad_down_outline.png",
         "unpressed": "UIElements/XBox/xbox_dpad_none.png"
       },
       "D-LEFT": {
-        "pos": [ 120, 190 ],
+        "pos": [ 130, 190 ],
         "size": [ 96, 96 ],
         "pressed": "UIElements/XBox/xbox_dpad_left_outline.png",
         "unpressed": "UIElements/XBox/xbox_dpad_none.png"
       },
       "D-RIGHT": {
-        "pos": [ 120, 190 ],
+        "pos": [ 130, 190 ],
         "size": [ 96, 96 ],
         "pressed": "UIElements/XBox/xbox_dpad_right_outline.png",
         "unpressed": "UIElements/XBox/xbox_dpad_none.png"
       },
       "THUMB_BASE_LEFT": {
-        "pos": [ 80, 105 ],
+        "pos": [ 90, 105 ],
         "size": [ 80, 80 ],
         "pressed": "UIElements/N64/THUMB_BASE.png",
         "unpressed": "UIElements/N64/THUMB_BASE.png"
       },
       "THUMB_BASE_RIGHT": {
-        "pos": [ 240, 190 ],
+        "pos": [ 250, 190 ],
         "size": [ 80, 80 ],
         "pressed": "UIElements/N64/THUMB_BASE.png",
         "unpressed": "UIElements/N64/THUMB_BASE.png"
@@ -212,16 +213,30 @@
     },
     "sticks": {
       "left": {
-        "center": [ 80, 105 ],
+        "center": [ 90, 105 ],
         "size": [ 80, 80 ],
         "MAX_OFFSET": 12,
         "image": "UIElements/N64/THUMB_STICK.png"
       },
       "right": {
-        "center": [ 240, 190 ],
+        "center": [ 250, 190 ],
         "size": [ 80, 80],
         "MAX_OFFSET": 12,
         "image": "UIElements/N64/THUMB_STICK.png"
+      }
+    },
+    "triggers": {
+      "left": {
+        "pos": [ 52, 40 ],
+        "size": [ 64, 64 ],
+        "pressed": "UIElements/XBox/xbox_lt.png",
+        "unpressed": "UIElements/XBox/xbox_lt_outline.png"
+      },
+      "right": {
+        "pos": [ 355, 40 ],
+        "size": [ 64, 64 ],
+        "pressed": "UIElements/XBox/xbox_rt.png",
+        "unpressed": "UIElements/XBox/xbox_rt_outline.png" 
       }
     },
     "inputMap": {

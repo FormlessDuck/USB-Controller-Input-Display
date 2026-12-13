@@ -1,3 +1,4 @@
+from DataLoader import DataLoader
 class Profile:
     def __init__(self, name, layoutBase, layoutName, customLayout = False) -> None:
         # Get buttonName list and pre-populate for default
