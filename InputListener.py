@@ -1,5 +1,6 @@
 import sdl2
 import ctypes
+from widgets import InputDisplayCanvas
 
 
 
@@ -140,6 +141,8 @@ class InputHandler:
             joy = sdl2.SDL_GameControllerGetJoystick(self.standardController)
             if sdl2.SDL_JoystickNumAxes(joy) > 4:
                 axisVal = sdl2.SDL_JoystickGetAxis(joy, 4)
+
+                zPressed = self.handleTriggerAsButton(axisVal) # Using method
                 
                 # zPressed = self.handleTriggerAsButton(axisVal) # Using method
 
@@ -154,7 +157,7 @@ class InputHandler:
 
                 # buttonName = self.n64Map.get("Z", "Z") # Prob broken for now
                 # self.updateButtonImage(buttonName, zPressed)
-                self.window.handleButtonInput(False, rawName = "lefttrigger", mappedName = "Z")
+                self.window.handleButtonInput(zPressed, rawName = "lefttrigger", mappedName = "Z")
                 
 
         # elif self.genericController:
@@ -201,15 +204,16 @@ class InputHandler:
     # This will eventually depend on the map and should happen 'in-self.window'
     # In other words, the calling class (self.window) should take the axis input and parse it according to the profile.inputMap and not here, same as buttons
     def handleTriggerAsButton(self, axisVal) -> bool:
-        
+        prevZ = False
+    
         if axisVal > 16000:
             self.zLow = 0
             zPressed = True
         elif axisVal < 8000:
             self.zLow = getattr(self, "zLow", 0) + 1
-            zPressed = self.prevButtons.get("Z", False) if self.zLow < 2 else False
+            zPressed = prevZ if self.zLow < 2 else False
         else:
-            zPressed = self.prevButtons.get("Z", False)
+            zPressed = prevZ
             
         return zPressed
     

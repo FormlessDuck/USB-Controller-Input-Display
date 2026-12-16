@@ -163,6 +163,11 @@ class MainApp(ctk.CTk):
         
         mappedButton = self.activeProfile["inputMap"].get(rawName)
         
+        if self.activeProfile["inputMap"].get("axisAsButton") is not None:
+            axisAsButtonMap = self.activeProfile["inputMap"]["axisAsButton"]
+            if rawName in axisAsButtonMap:
+                mappedButton = axisAsButtonMap[rawName]
+        
         self.InputDisplayCanvas.updateButtonImage(mappedButton, isPressed)
         
     def handleStickInput(self, axisArr):
