@@ -90,6 +90,12 @@ class NewProfileWindow(ctk.CTkToplevel):
         self.controller_info_frame = ControllerInfoFrame(self.form_frame, self.dataLoader, self.inputHandler)
         self.controller_info_frame.grid(row=4, column=0, columnspan=2, padx=(15,15), pady=(15,15), sticky="neswew")
         
+        self.controller_none = ctk.CTkLabel(
+            self.form_frame,
+            text = "No Controller detected. Connect a controller to see info and test mappings.",
+            bg_color = "Gray15",
+            fg_color="Gray15")
+
         self.auto_choose_profile_var = ctk.BooleanVar(value=False)
         self.auto_choose_profile = ctk.CTkCheckBox(
             self.controller_info_frame, 
@@ -173,7 +179,8 @@ class NewProfileWindow(ctk.CTkToplevel):
         
         
     def handleStickInput(self, axisArr):
-        # self.InputDisplayCanvas.updateAxisImage(axisArr)
+        self.InputDisplayCanvas.updateAxisImage(axisArr)
+        self.controller_info_frame.handleStickInput(axisArr)
         pass
         
     def handleControllerConnect(self, type, name, controller):
@@ -191,6 +198,8 @@ class NewProfileWindow(ctk.CTkToplevel):
         
         self.canvas_hint.grid(row=10, column=0, columnspan=2, padx=(30,30), pady=(10,10), sticky="ew")
         
+        self.controller_none.grid_forget()
+        
         # Reshow the controller info frame on connection
         self.controller_info_frame.grid(row=4, column=0, columnspan=2, padx=(15,15), pady=(15,15), sticky="neswew")
         pass
@@ -201,3 +210,5 @@ class NewProfileWindow(ctk.CTkToplevel):
         self.controller_info_frame.handleCloseActiveControllers()
             
         self.controller_info_frame.grid_forget()
+
+        self.controller_none.grid(row=4, column=0, columnspan=2, padx=(15,15), pady=(15,15), sticky="neswew")
