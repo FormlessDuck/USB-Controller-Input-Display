@@ -116,16 +116,8 @@ class ControllerInfoFrame(ctk.CTkFrame):
             row=0, column=4, padx=(5, 10), pady=(0,5), sticky="nsew", rowspan=2
         )
         
-        # self.c_input_image = ctk.CTkImage(Image.new("RGBA" ,size=(28,28),color= (0, 0, 0, 0)), size=(28,28))
-        # self.c_input_image.grid(
-        #     row=1, column=4, padx=(5, 5), pady=(0,5), sticky="nsew"
-        # )
-        
-        # self.controller_input_view.grid_columnconfigure(0, weight=1, uniform="col")
         self.controller_input_view.grid_columnconfigure(1, weight=1, uniform="col")
-        # self.controller_input_view.grid_columnconfigure(2, weight=1, uniform="col")
         self.controller_input_view.grid_columnconfigure(3, weight=1, uniform="col")
-        # self.controller_input_view.grid_columnconfigure(4, weight=1, uniform="col")
         
     def getMappingImageForInput(self, input):
         mapping = self.chosenLayout
@@ -139,38 +131,6 @@ class ControllerInfoFrame(ctk.CTkFrame):
             image = ctk.CTkImage( _image, size=(32,32 ))
 
         return image
-
-    # def getMappingImageForAxisInput(self, stick_or_trigger: str, axisName = None):
-    #     image = None
-        
-    #     print(axisName)
-    #     if axisName is not None:
-    #         # Sticks
-    #         if stick_or_trigger == "stick":
-    #             sticks = self.chosenLayout.get("sticks")
-    #             for label, stickData in sticks.items():
-    #                 if label in axisName:
-    #                     print(label)
-    #                     image = stickData.get("image", None)
-    #                     # Found stick
-
-    #         if image is not None:
-    #             # Do trigger
-    #             return image
-            
-    #         # triggers
-    #         if stick_or_trigger == "trigger":
-    #             triggers = self.chosenLayout.get("triggers")
-    #             for label, triggerData in triggers.items():
-    #                 if label in axisName:
-    #                     image = triggerData.get("pressed")
-                    
-    #         if image is not None:
-    #             return image
-            
-    #     return image
-
-    #     pass
         
     def handleControllerConnect(self, type, name, controller):
         self.activeController = controller
