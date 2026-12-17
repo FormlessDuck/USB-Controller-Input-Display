@@ -191,19 +191,19 @@ class InputHandler:
         
     # This will eventually depend on the map and should happen 'in-self.window'
     # In other words, the calling class (self.window) should take the axis input and parse it according to the profile.inputMap and not here, same as buttons
-    def handleTriggerAsButton(self, axisVal) -> bool:
-        prevZ = False
+    # def handleTriggerAsButton(self, axisVal) -> bool:
+    #     prevZ = False
     
-        if axisVal > 16000:
-            self.zLow = 0
-            zPressed = True
-        elif axisVal < 8000:
-            self.zLow = getattr(self, "zLow", 0) + 1
-            zPressed = prevZ if self.zLow < 2 else False
-        else:
-            zPressed = prevZ
+    #     if axisVal > 16000:
+    #         self.zLow = 0
+    #         zPressed = True
+    #     elif axisVal < 8000:
+    #         self.zLow = getattr(self, "zLow", 0) + 1
+    #         zPressed = prevZ if self.zLow < 2 else False
+    #     else:
+    #         zPressed = prevZ
             
-        return zPressed
+    #     return zPressed
     
     def getControllerGUUID(self, controller):
         guuid = "Undetected"
