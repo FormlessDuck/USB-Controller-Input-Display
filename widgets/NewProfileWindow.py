@@ -368,9 +368,9 @@ class NewProfileWindow(ctk.CTkToplevel):
         
         
         
-    def handleStickInput(self, axisArr):
+    def handleAxisInput(self, axisArr):
         self.InputDisplayCanvas.updateAxisImage(axisArr)
-        self.controller_info_frame.handleStickInput(axisArr)
+        self.controller_info_frame.handleAxisInput(axisArr)
         pass
         
     def handleControllerConnect(self, type, name, controller):

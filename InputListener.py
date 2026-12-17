@@ -125,7 +125,7 @@ class InputHandler:
             # rightTrigger = sdl2.SDL_GameControllerGetAxis(self.standardController, sdl2.SDL_CONTROLLER_AXIS_TRIGGERRIGHT) / 32767.0
 
             # self.updateAxisImage(leftX, leftY)
-            self.window.handleStickInput(axis_values)
+            self.window.handleAxisInput(axis_values)
 
             for button in range(sdl2.SDL_CONTROLLER_BUTTON_MAX):
                 isPressed = bool(sdl2.SDL_GameControllerGetButton(self.standardController, button))
@@ -138,26 +138,14 @@ class InputHandler:
             # This block handles N64 controllers specifically, as the Z trigger reads as axis 4, rather than a button. This code reads the axis, and adds the button to the button dict.
             # some usb adapters poll at lower rates, so a held button, especially one that reads as an analog axis, will dip low for a frame when held. I updated this block to account for that 
             # so the button doesnt refire every frame unless i want it to. 
-            joy = sdl2.SDL_GameControllerGetJoystick(self.standardController)
-            if sdl2.SDL_JoystickNumAxes(joy) > 4:
-                axisVal = sdl2.SDL_JoystickGetAxis(joy, 4)
 
-                zPressed = self.handleTriggerAsButton(axisVal) # Using method
+            # joy = sdl2.SDL_GameControllerGetJoystick(self.standardController)
+            # if sdl2.SDL_JoystickNumAxes(joy) > 4:
+            #     axisVal = sdl2.SDL_JoystickGetAxis(joy, 4)
+
+            #     zPressed = self.handleTriggerAsButton(axisVal) # Using method
                 
-                # zPressed = self.handleTriggerAsButton(axisVal) # Using method
-
-                # if axisVal > 16000:
-                #     self.zLow = 0
-                #     zPressed = True
-                # elif axisVal < 8000:
-                #     self.zLow = getattr(self, "zLow", 0) + 1
-                #     zPressed = self.prevButtons.get("Z", False) if self.zLow < 2 else False
-                # else:
-                #     zPressed = self.prevButtons.get("Z", False)
-
-                # buttonName = self.n64Map.get("Z", "Z") # Prob broken for now
-                # self.updateButtonImage(buttonName, zPressed)
-                self.window.handleButtonInput(zPressed, rawName = "lefttrigger", mappedName = "Z")
+            #     self.window.handleButtonInput(zPressed, rawName = "Z", mappedName = "Z")
                 
 
         # elif self.genericController:

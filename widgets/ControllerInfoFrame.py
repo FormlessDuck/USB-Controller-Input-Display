@@ -157,7 +157,7 @@ class ControllerInfoFrame(ctk.CTkFrame):
         image = self.getMappingImageForInput(mappedName)
         self.c_input_image.configure(image = image)
         
-    def handleStickInput(self, axisArr):
+    def handleAxisInput(self, axisArr):
         deadZoneFromMap = 0.08
 
         axisLabel = None

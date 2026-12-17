@@ -33,12 +33,6 @@
         "unpressed": "UIElements/N64/R_Button.png",
         "pressed": "UIElements/N64/R_Button_Pressed.png"
       },
-      "Z": {
-        "pos": [ 175, 65 ],
-        "size": [ 32, 32 ],
-        "unpressed": "UIElements/N64/Z_Button.png",
-        "pressed": "UIElements/N64/Z_Button_Pressed.png"
-      },
       "C-UP": {
         "pos": [ 335, 65 ],
         "size": [ 32, 32 ],
@@ -102,7 +96,14 @@
         "image": "UIElements/N64/THUMB_STICK.png"
       }
     },
-    "triggers": {},
+    "triggers": {
+      "left": {
+        "pos": [ 175, 65 ],
+        "size": [ 32, 32 ],
+        "unpressed": "UIElements/N64/Z_Button.png",
+        "pressed": "UIElements/N64/Z_Button_Pressed.png"
+      }
+    },
     "inputMap": {
       "A": "B",
       "B": "A",
@@ -117,7 +118,6 @@
       "DPLEFT": "D-LEFT",
       "DPRIGHT": "D-RIGHT",
       "GUIDE": "START",
-      "Z": "Z",
       "axisAsButton": {
         "lefttrigger": "Z"
       }

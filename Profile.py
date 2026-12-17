@@ -170,7 +170,7 @@ class MainApp(ctk.CTk):
         
         self.InputDisplayCanvas.updateButtonImage(mappedButton, isPressed)
         
-    def handleStickInput(self, axisArr):
+    def handleAxisInput(self, axisArr):
         self.InputDisplayCanvas.updateAxisImage(axisArr)
         pass
         
