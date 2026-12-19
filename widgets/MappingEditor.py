@@ -6,7 +6,7 @@ from PIL import Image, ImageTk
 # self.mapDetailsPaneLastPressed = None
 
 class MappingEditor(ctk.CTkFrame):
-    def __init__(self, master, inputMapVar, editMode: bool = False, **kargs):
+    def __init__(self, master, saveInputMapChanges, editMode: bool = False, **kargs):
         super().__init__(master, **kargs)
         
         self.layout = None
@@ -17,7 +17,7 @@ class MappingEditor(ctk.CTkFrame):
         
         self.editStack = [] # editStack = [input, output]
         
-        self.inputMapVar = inputMapVar
+        self.saveInputMapChanges = saveInputMapChanges
         
         self.setupUI()
         
@@ -294,7 +294,7 @@ class MappingEditor(ctk.CTkFrame):
     def saveMappingChanges(self):
         # Gather new vals from self.mappingDetailItems -> outputStr :: [ [input, finalOutput], [input, finalOutput] ] :: [ ['A', 'Z']]
         final_values = [[input, data[0]] for input, data in self.mapDetailItems.items()]
-        print("FINAL arr -------", final_values)
+        print("Editor: FINAL arr -------", final_values)
         
         # This var is passed from `NewProfileWindow` and should be overwriting that var. 
         # Therefore we will have up to date inputMap after save
@@ -302,7 +302,9 @@ class MappingEditor(ctk.CTkFrame):
         for map in final_values:
             self.inputMapVar[map[0]] = map[1]
             
-        print(self.inputMapVar)
+        # print(self.inputMapVar)
+
+        self.saveInputMapChanges(self.inputMapVar)
             
         # store new inputMap in profile or overwrite existing
         

@@ -133,7 +133,7 @@ class NewProfileWindow(ctk.CTkToplevel):
         
         # ---------- Map Details/Edit------------
         
-        self.mappingEditor = MappingEditor(self, self.inputMapVar, width= 100)
+        self.mappingEditor = MappingEditor(self, self.saveInputMapChanges, width= 100)
 
         self.mapExpandBtn = ctk.CTkButton(
             self.form_frame,
@@ -153,7 +153,7 @@ class NewProfileWindow(ctk.CTkToplevel):
             self.layout_select.configure(state = "normal")
     
     def submit_form(self):
-        print(self.inputMapVar)
+        # print(self.inputMapVar)
         # TODO move to DataLoader
         # newProfile = Profile("try", "N64", "new", False)
         # with open("data.json", "w", encoding="utf-8") as f:
@@ -168,7 +168,7 @@ class NewProfileWindow(ctk.CTkToplevel):
         layoutBase = self.chosenLayoutName
 
             # Convert self.inputMappingVar to dict
-        print("FINAL arr -------", self.inputMapVar)
+        print("NewP: FINAL arr -------", self.inputMapVar)
         
         profileName = self.name_entry.get()
         if profileName == "":
@@ -216,6 +216,13 @@ class NewProfileWindow(ctk.CTkToplevel):
 
         else:
             self.mappingEditor.grid_forget()
+            
+    # -------------------------------------
+    # ---------- Window/Widget stuff ------  
+    # -------------------------------------    
+    
+    def saveInputMapChanges(self, inputMapData: dict):
+        self.inputMapVar = inputMapData
     
     # -----------------------------------------------------
     # --------------- Input Handling ----------------------
