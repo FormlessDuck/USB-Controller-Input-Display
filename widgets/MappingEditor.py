@@ -51,7 +51,7 @@ class MappingEditor(ctk.CTkFrame):
         self.grid_columnconfigure(2, weight=1)
         
     def refreshView(self, layout):
-        print(layout)
+        # print(layout)
         self.layout = layout
         self.layoutImgs[layout["name"]] = {}
         _row_offset = 0
@@ -292,7 +292,7 @@ class MappingEditor(ctk.CTkFrame):
         self.toggleEditMode()
 
     def saveMappingChanges(self):
-        # Gather new vals from self.mappingDetailItems -> outputStr :: [ [input, finalOutput], input, finalOutput] ] :: [ ['A', 'Z']]
+        # Gather new vals from self.mappingDetailItems -> outputStr :: [ [input, finalOutput], [input, finalOutput] ] :: [ ['A', 'Z']]
         final_values = [[input, data[0]] for input, data in self.mapDetailItems.items()]
         print("FINAL arr -------", final_values)
         
@@ -301,6 +301,8 @@ class MappingEditor(ctk.CTkFrame):
         self.inputMapVar = {}
         for map in final_values:
             self.inputMapVar[map[0]] = map[1]
+            
+        print(self.inputMapVar)
             
         # store new inputMap in profile or overwrite existing
         

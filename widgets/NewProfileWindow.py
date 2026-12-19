@@ -178,7 +178,7 @@ class NewProfileWindow(ctk.CTkToplevel):
                 "name": profileName,
                 "hasCustomLayout": isCustomLayout,
                 "layoutBase": layoutBase, # Reference to existing default layout
-                "layout": {}, # Actual custom ui layout if exists
+                "layout": layoutBase, # Actual custom ui layout if exists
                 "inputMapBase": self.chosenLayoutName, # Reference to existing default inputMap
                 "inputMap": self.inputMapVar, # Actual custom inputMap
             }
@@ -196,6 +196,7 @@ class NewProfileWindow(ctk.CTkToplevel):
         if choice in self.dataLoader.layouts:
             self.InputDisplayCanvas.drawUIMap(choice)
             self.chosenLayout = self.dataLoader.layouts.get(self.chosenLayoutName)
+            self.inputMapVar = self.chosenLayout.get("inputMap")
             self.controller_info_frame.setLayout(self.chosenLayout)
             
             if self.mapDetailsPaneShown:
