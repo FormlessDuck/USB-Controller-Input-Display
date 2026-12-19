@@ -190,6 +190,8 @@ class MainApp(ctk.CTk):
         self.after(16, self.inputHandler.updateLoop)
     
     # Passed off to a child canvs. multiple widgets can be sent inpuit using these though.
+    # def handleButtonInput(self, isPressed = False, isReleased = False, rawName = "", mappedName = ""):
+    # Fix for multiple mapped inputs (see: InputListener updateLoop or below)    
     def handleButtonInput(self, isPressed = False, rawName = "", mappedName = ""):
         # Map it since it doesn't happen in InputHandler
         
@@ -199,6 +201,10 @@ class MainApp(ctk.CTk):
         #     axisAsButtonMap = self.activeProfile["inputMap"]["axisAsButton"]
         #     if rawName in axisAsButtonMap:
         #         mappedButton = axisAsButtonMap[rawName]
+        
+        # Fix for multiple mapping assignments of the same button
+        # Also requires some changes for inputDisplayCanvas hupdateButtonImage & ALL handleButtonInput() new param: isReleased & InputListener buttonrelase events
+        # self.InputDisplayCanvas.updateButtonImage(mappedButton, isPressed, isReleased)
         
         self.InputDisplayCanvas.updateButtonImage(mappedButton, isPressed)
         

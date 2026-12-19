@@ -79,5 +79,27 @@
             "DPRIGHT": "D-RIGHT",
             "GUIDE": "GUIDE"
         }
+    },
+    {
+        "name": "Profile_4",
+        "hasCustomLayout": false,
+        "layoutBase": "XBox",
+        "layout": "XBox",
+        "inputMapBase": "XBox",
+      "inputMap": {
+        "A": "A",
+        "B": "A",
+        "Y": "A",
+        "X": "A",
+        "START": "START",
+        "BACK": "BACK",
+        "LEFTSHOULDER": "LB",
+        "RIGHTSHOULDER": "RB",
+        "DPUP": "D-UP",
+        "DPDOWN": "D-DOWN",
+        "DPLEFT": "D-LEFT",
+        "DPRIGHT": "D-RIGHT",
+        "GUIDE": "GUIDE"
+      }
     }
 ]
