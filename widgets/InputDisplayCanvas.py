@@ -86,21 +86,22 @@ class InputDisplayCanvas(ctk.CTkCanvas):
    
     # UI feedback for buttons
     def updateButtonImage(self, button, isPressed, isReleased):
-    # def updateButtonImage(self, button, isPressed):
         wasPressed = self.prevButtons.get(button, False)
         buttonId = self.UIButtons.get(button, [None])[0]
 
-        if isPressed != wasPressed and button in self.UIButtons:  
-            newImg = self.UIButtons[button][2] if isPressed else self.UIButtons[button][1]
+        if  button in self.UIButtons:  
+            newImg = self.UIButtons[button][2] if wasPressed else self.UIButtons[button][1]
             self.itemconfig(buttonId, image = newImg)
 
         # # Fix for multiple mapping assignments of the same button
             # Also requires some changes for inputDisplayCanvas hupdateButtonImage & ALL handleButtonInput() new param: isReleased & InputListener buttonrelase events
-        entry = self.prevButtons.get(button, False)
-        if entry and isReleased:
-            self.prevButtons[button] = False
             
-        self.prevButtons[button] = isPressed
+        if isPressed:
+            self.prevButtons[button] = True
+
+        # if wasPressed:
+        if isReleased:
+            self.prevButtons[button] = False
 
     # UI Feedback for sticks
     def updateAxisImage(self, axisDict):

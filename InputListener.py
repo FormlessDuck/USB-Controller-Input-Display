@@ -113,11 +113,11 @@ class InputHandler:
                 
             # Fix for multiple mapping assignments of the same button
             # Also requires some changes for inputDisplayCanvas hupdateButtonImage & ALL handleButtonInput() new param: isReleased    
-            elif event.type == sdl2.SDL_CONTROLLERBUTTONDOWN:
-                print("down")
-                button_id = event.cbutton.button
-                self.window.handleButtonInput(True, False, rawName = sdl2.SDL_GameControllerGetStringForButton(button_id).decode("utf-8").upper())    
-            if event.type == sdl2.SDL_CONTROLLERBUTTONUP:
+            # elif event.type == sdl2.SDL_CONTROLLERBUTTONDOWN:
+            #     print("down")
+            #     button_id = event.cbutton.button
+            #     self.window.handleButtonInput(True, False, rawName = sdl2.SDL_GameControllerGetStringForButton(button_id).decode("utf-8").upper())    
+            elif event.type == sdl2.SDL_CONTROLLERBUTTONUP:
                 button_id = event.cbutton.button
                 self.window.handleButtonInput(False, True, rawName = sdl2.SDL_GameControllerGetStringForButton(button_id).decode("utf-8").upper())
 
@@ -144,7 +144,7 @@ class InputHandler:
                 # buttonName = self.n64Map.get(sdl2.SDL_GameControllerGetStringForButton(button).decode("utf-8").upper())
                 # self.updateButtonImage(buttonName, isPressed)
                 
-                # self.window.handleButtonInput(isPressed, rawName = sdl2.SDL_GameControllerGetStringForButton(button).decode("utf-8").upper())
+                self.window.handleButtonInput(isPressed, False, rawName = sdl2.SDL_GameControllerGetStringForButton(button).decode("utf-8").upper())
                 
             # This block handles N64 controllers specifically, as the Z trigger reads as axis 4, rather than a button. This code reads the axis, and adds the button to the button dict.
             # some usb adapters poll at lower rates, so a held button, especially one that reads as an analog axis, will dip low for a frame when held. I updated this block to account for that 
