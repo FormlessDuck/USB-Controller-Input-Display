@@ -233,7 +233,7 @@ class NewProfileWindow(ctk.CTkToplevel):
         self.after(16, self.inputHandler.updateLoop)
     
    # Passed off to a child canvs. multiple widgets can be sent inpuit using these though.
-    def handleButtonInput(self, isPressed = False, rawName = None, mappedName = None):
+    def handleButtonInput(self, isPressed = False, isReleased = False, rawName = None, mappedName = None):
         if mappedName is None:
             mappedButton = self.chosenLayout.get("inputMap").get(rawName, None)
             if mappedButton is not None:

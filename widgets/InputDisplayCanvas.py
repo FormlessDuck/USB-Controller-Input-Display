@@ -85,8 +85,8 @@ class InputDisplayCanvas(ctk.CTkCanvas):
             self.UITriggers[trigger] = [triggerID, unpressedImg, pressedImg]
    
     # UI feedback for buttons
-    # def updateButtonImage(self, button, isPressed, isReleased):
-    def updateButtonImage(self, button, isPressed):
+    def updateButtonImage(self, button, isPressed, isReleased):
+    # def updateButtonImage(self, button, isPressed):
         wasPressed = self.prevButtons.get(button, False)
         buttonId = self.UIButtons.get(button, [None])[0]
 
@@ -96,9 +96,9 @@ class InputDisplayCanvas(ctk.CTkCanvas):
 
         # # Fix for multiple mapping assignments of the same button
             # Also requires some changes for inputDisplayCanvas hupdateButtonImage & ALL handleButtonInput() new param: isReleased & InputListener buttonrelase events
-        # entry = self.prevButtons.get(button, False)
-        # if entry and isReleased:
-        #     self.prevButtons[button] = False
+        entry = self.prevButtons.get(button, False)
+        if entry and isReleased:
+            self.prevButtons[button] = False
             
         self.prevButtons[button] = isPressed
 
