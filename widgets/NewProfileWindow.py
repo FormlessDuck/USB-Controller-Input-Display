@@ -243,7 +243,7 @@ class NewProfileWindow(ctk.CTkToplevel):
             mappedName = rawName
         
         
-        self.InputDisplayCanvas.updateButtonImage(mappedName, isPressed)
+        self.InputDisplayCanvas.updateButtonImage(mappedName, isPressed, isReleased)
         
         if isPressed:
             self.controller_info_frame.handleButtonInput(True, rawName, mappedName)

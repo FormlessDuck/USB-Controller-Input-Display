@@ -86,20 +86,42 @@
         "layoutBase": "XBox",
         "layout": "XBox",
         "inputMapBase": "XBox",
-      "inputMap": {
-        "A": "A",
-        "B": "A",
-        "Y": "A",
-        "X": "A",
-        "START": "START",
-        "BACK": "BACK",
-        "LEFTSHOULDER": "LB",
-        "RIGHTSHOULDER": "RB",
-        "DPUP": "D-UP",
-        "DPDOWN": "D-DOWN",
-        "DPLEFT": "D-LEFT",
-        "DPRIGHT": "D-RIGHT",
-        "GUIDE": "GUIDE"
-      }
+        "inputMap": {
+            "A": "A",
+            "B": "A",
+            "Y": "A",
+            "X": "A",
+            "START": "START",
+            "BACK": "BACK",
+            "LEFTSHOULDER": "LB",
+            "RIGHTSHOULDER": "RB",
+            "DPUP": "D-UP",
+            "DPDOWN": "D-DOWN",
+            "DPLEFT": "D-LEFT",
+            "DPRIGHT": "D-RIGHT",
+            "GUIDE": "GUIDE"
+        }
+    },
+    {
+        "name": "Profile_5",
+        "hasCustomLayout": false,
+        "layoutBase": "N64",
+        "layout": "N64",
+        "inputMapBase": "N64",
+        "inputMap": {
+            "A": "A",
+            "B": "A",
+            "X": "C-LEFT",
+            "Y": "C-DOWN",
+            "START": "C-UP",
+            "BACK": "C-RIGHT",
+            "LEFTSHOULDER": "L",
+            "RIGHTSHOULDER": "R",
+            "DPUP": "D-UP",
+            "DPDOWN": "D-DOWN",
+            "DPLEFT": "D-LEFT",
+            "DPRIGHT": "D-RIGHT",
+            "GUIDE": "START"
+        }
     }
 ]
