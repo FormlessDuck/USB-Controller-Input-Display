@@ -16,10 +16,7 @@
       "DPLEFT": "D-LEFT",
       "DPRIGHT": "D-RIGHT",
       "GUIDE": "START",
-      "Z": "Z",
-      "axisAsButton": {
-        "lefttrigger":  "Z"
-      }
+      "Z": "Z"
     }
   },
   {
@@ -39,10 +36,7 @@
       "DPLEFT": "D-LEFT",
       "DPRIGHT": "D-RIGHT",
       "GUIDE": "START",
-      "Z": "Z",
-      "axisAsButton": {
-        "lefttrigger":  "Z"
-      }
+      "Z": "Z"
     }
   },
   {

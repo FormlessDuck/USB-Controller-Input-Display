@@ -166,18 +166,3 @@ class InputDisplayCanvas(ctk.CTkCanvas):
                 self.itemconfig(triggerID, image = newImg)
 
         self.prevAxis = axisDict
-
-
-
-        # for stickName, values in self.activeLayout.get("sticks").items():
-        #     if "
-            
-    # def updateAxisImage(self, leftX, leftY):
-    #     if (leftX, leftY) != self.prevAxis:
-    #         x, y = self.stickCenter
-    #         self.canvas.coords(
-    #             self.stickId, 
-    #             x + (leftX * self.MAX_OFFSET),
-    #             y + (leftY * self.MAX_OFFSET)
-    #         )
-    #         self.prevAxis = (leftX, leftY)

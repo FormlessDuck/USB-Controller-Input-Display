@@ -57,13 +57,12 @@ class MappingEditor(ctk.CTkFrame):
         _row_offset = 0
         outputList = list(self.layout["inputMap"].values()) # For the edit mapping optionMenu
         outputList = [item for item in outputList if isinstance(item, str)]
-        if "axisAsButton" in outputList: outputList.remove("axisAsButton")
+        # if "axisAsButton" in outputList: outputList.remove("axisAsButton")
         # print(outputList)
         layoutButtons = layout.get("buttons")
 
         for input, output in layout.get("inputMap").items():
-            # print(input)
-            if input == "axisAsButton": continue
+            # if input == "axisAsButton": continue
                 
             # -------
             # input is rawName not mappedName of the button (before map conversion)
@@ -79,12 +78,7 @@ class MappingEditor(ctk.CTkFrame):
                     border_width=1,
                     fg_color="Gray15",
                 )
-            # # rowFrame.grid(
-            # #         row=1 + _row_offset,
-            # #         column=0, columnspan=5,
-            # #         pady=10, padx=(5,5),
-            # #         sticky="nesw"
-            # #     )
+            
             # [1] Frame
             self.mapDetailItems[input].append(rowFrame)
                 
@@ -126,8 +120,6 @@ class MappingEditor(ctk.CTkFrame):
             self.mapDetailItems[input].append(c_input_b)
 
             # [5] OutputOptionsMenu
-            # newOutput = outputList.copy()
-
             drop = ctk.CTkOptionMenu(
                 rowFrame,
                 values=outputList,
@@ -171,13 +163,6 @@ class MappingEditor(ctk.CTkFrame):
             self.mapDetailItems[input].append(c_input_image)
                 
             # -----------
-            
-            # rowFrame.grid(
-            #         row=1 + _row_offset,
-            #         column=0, columnspan=5,
-            #         pady=10, padx=(5,5),
-            #         sticky="nesw"
-            #     )
                 
             _row_offset = _row_offset + 2
             self.rowOffset = _row_offset
@@ -254,31 +239,6 @@ class MappingEditor(ctk.CTkFrame):
             self.controlsFrame.grid_columnconfigure(0, weight=1)
             self.edit.grid(row=0, column=0, columnspan=10, padx=5, sticky="nesw")
             
-            # self.makeEditOptions()
-        # self.refreshView(self.layout)
-            
-    def makeEditOptions(self):
-        # outputList = self.layout["buttons"].values()
-        
-        for input, widgets in self.mapDetailItems.items():
-            # { input: [output_str, frame, inputLabel, arrow, outputLabel, outputOptionMenu, image, imageLabel] }
-            
-            # newOutput = outputList.copy()
-            # # i need the output here, i can get it from the outputLabel, but that's dirty. Oh well
-            # outputText = widgets[3].cget("text")
-            
-            # newOutput.remove(outputText)
-
-            # drop = ctk.CTkOptionMenu(
-            #     widgets[0],
-            #     values=newOutput
-            # )
-            
-            # widgets[3]
-
-            pass
-
-        pass
     
     def changeMapping(self, input, outputChoice, isUndo=False):
         # Compare new choice with prev - cant because i can only grab original - and i need to append action if it goes from other to original
@@ -304,9 +264,6 @@ class MappingEditor(ctk.CTkFrame):
         newImage = self.layoutImgs[self.layout["name"]][outputChoice]
         self.mapDetailItems[input][6] = newImage
         self.mapDetailItems[input][7].configure(image = newImage)
-        
-        # highlighting may not work atm - should on some type of refresh
-        print("highlighting may not work atm", "----------------------)")
 
 
         
@@ -367,7 +324,6 @@ class MappingEditor(ctk.CTkFrame):
         else:
                 
             if isPressed:
-                # print(self.mapDetailsPaneLastPressed, self.mapDetailItems)
             # Unhighlight all (or just the last pressed)
                 last_Pressed_row = self.mapDetailItems.get( self.lastPressed, None)    
                 if self.lastPressed is not None and last_Pressed_row is not None:

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 # from PIL.Image import Image, ImageTk
 import customtkinter as ctk
+from collections.abc import Callable
 
 
 class DataLoader:
@@ -13,7 +14,13 @@ class DataLoader:
     layoutsFile = Path.cwd() / "layouts.json"
     
     def __init__(self):
-        # self.loadMethods: list[Callable] = []
+        # Callable = Methods
+        # Methods in this array get called after a JSON load. in: self.loadJsonData()
+        # In your window or widget add a method to this array to refresh UI, etc. before making a call to dataLoader.loadJsonData()
+        # An example is in the MainApp(Profile.py) constructor. `self.dataLoader.loadMethods.append(self.update_frame_bar_ui)`
+        # So that when NewProfileWindow::submit_form() saves profile and reloads the Json, the profile dropdown gets updated automatically
+        # NewProfileWindow.submit_form() -> dataLoader.saveProfile() -> dataLoader.loadJsonData() -> MainApp.update_frame_bar_ui() (refreshes profile list)
+        self.loadMethods: list[Callable[[], None]] = []
         
         
         self.loadJsonData()
@@ -33,22 +40,9 @@ class DataLoader:
 
         
         DataLoader.Instanced = True
-
-        # Mapping Functions (move top Mapping class later?)
-    # def getMappingImageForInput(self, layoutLabel, input):
-    #     mapping = self.layouts.get(layoutLabel, None)
-    #     if mapping is not None:
-            
-    #         layout = mapping.get("buttons")
-    #         button = layout.get(input, None)
         
-    #         image = None
-        
-    #         if button is not None:
-    #             _image = Image.open(button.get("pressed", {}))
-    #             image = ctk.CTkImage( _image, size=(32,32 ))
-
-    #     return image
+        for _call in self.loadMethods:
+            _call()
             
     def getProfile(self, name):
         return next((sub for sub in self.profiles if sub['name'] == name), None)
@@ -56,20 +50,22 @@ class DataLoader:
     def getDefaultLayout(self, name):
         return self.layouts.get(name, None)
     
-    def getProfileLayout(self, name, profile):
+    def getProfileLayout(self, profile):
         layout = None
-        if profile.customLayout:
-            # Do the custom stuff
-            print("Custom layout not implemented.")
-            layout = profile.get("custom_layout", None)
-        else:
-            layout = self.getDefaultLayout(profile.layout)
+        # if profile.customLayout:
+        #     # Do the custom stuff
+        #     print("Custom layout not implemented.")
+        #     layout = profile.get("custom_layout", None)
+        # else:
+        layout = self.getDefaultLayout(profile["layout"])
+        return layout
         
     
     def saveProfile(self, profile):
-        with open("profile.json", "w", encoding="utf-8") as f:
-            # json.dump(profile, f, default=vars, indent=4)
+        with open(DataLoader.profilesFile, "w", encoding="utf-8") as f:
             json.dump(profile, f, indent=4)
+            
+        self.loadJsonData()
 
         pass
     

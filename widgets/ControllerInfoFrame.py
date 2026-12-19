@@ -120,9 +120,9 @@ class ControllerInfoFrame(ctk.CTkFrame):
         self.controller_input_view.grid_columnconfigure(3, weight=1, uniform="col")
         
     def getMappingImageForInput(self, input):
-        mapping = self.chosenLayout
-        layout = mapping.get("buttons")
-        button = layout.get(input, None)
+        layout = self.chosenLayout
+        buttons = layout.get("buttons")
+        button = buttons.get(input, None)
         
         image = None
         
@@ -142,20 +142,20 @@ class ControllerInfoFrame(ctk.CTkFrame):
         
     def handleCloseActiveControllers(self):
         self.controller_label.configure(text = "None")
-        # if hasattr(self,"canvas_hint"):
-        #     self.canvas_hint.grid_forget()
             
     def handleButtonInput(self, isPressed, rawName = None, mappedName = None):
-        self.lastPressed = rawName
-            # get input
         
-        if mappedName is None:
-            mappedName = "None"
+        if isPressed:
+            self.lastPressed = rawName
+                # get input
+        
+            if mappedName is None:
+                mappedName = "None"
             
-        self.c_input_a.configure(text=rawName)
-        self.c_input_b.configure(text=mappedName)
-        image = self.getMappingImageForInput(mappedName)
-        self.c_input_image.configure(image = image)
+            self.c_input_a.configure(text=rawName)
+            self.c_input_b.configure(text=mappedName)
+            image = self.getMappingImageForInput(mappedName)
+            self.c_input_image.configure(image = image)
         
     def handleAxisInput(self, axisArr):
         deadZoneFromMap = 0.08
@@ -183,40 +183,38 @@ class ControllerInfoFrame(ctk.CTkFrame):
                 
         if abs(axisArr["lefttrigger"]) or abs(axisArr["righttrigger"]) > 0.0 + deadZoneFromMap:
             triggers = self.chosenLayout.get("triggers", None)
-            if "axisAsButton" in self.chosenLayout:
-                trigger_btns = self.chosenLayout["axisAsButton"]
-                if "lefttrigger" in trigger_btns:
-                    self.handleButtonInput(True, "lefttrigger", trigger_btns["lefttrigger"])
-                if "righttrigger" in trigger_btns:
-                    self.handleButtonInput(True, "righttrigger", trigger_btns["righttrigger"])
-            else:
-                if abs(axisArr["lefttrigger"]):
-                    axisLabel = "lefttrigger"
-                    axisVal = axisArr["lefttrigger"]
+            # if "axisAsButton" in self.chosenLayout:
+            #     trigger_btns = self.chosenLayout["axisAsButton"]
+            #     if "lefttrigger" in trigger_btns:
+            #         self.handleButtonInput(True, "lefttrigger", trigger_btns["lefttrigger"])
+            #     if "righttrigger" in trigger_btns:
+            #         self.handleButtonInput(True, "righttrigger", trigger_btns["righttrigger"])
+            # else:
+            if abs(axisArr["lefttrigger"]):
+                axisLabel = "lefttrigger"
+                axisVal = axisArr["lefttrigger"]
                     
-                    if triggers is not None:
-                        lTrigger = triggers.get("left", None)
-                        if lTrigger is None: return 
-                        pressedImage = lTrigger.get("pressed")
-                        image = ctk.CTkImage(Image.open(pressedImage))
+                if triggers is not None:
+                    lTrigger = triggers.get("left", None)
+                    if lTrigger is None: return 
+                    pressedImage = lTrigger.get("pressed")
+                    image = ctk.CTkImage(Image.open(pressedImage))
                         
-                if abs(axisArr["righttrigger"]):
-                    axisLabel = "righttrigger"
-                    axisVal = axisArr["righttrigger"]
+            if abs(axisArr["righttrigger"]):
+                axisLabel = "righttrigger"
+                axisVal = axisArr["righttrigger"]
                     
-                    if triggers is not None:
-                        rTrigger = triggers.get("right", None)
-                        if rTrigger is None: return
-                        pressedImage = rTrigger.get("pressed")
-                        image = ctk.CTkImage(Image.open(pressedImage))
+                if triggers is not None:
+                    rTrigger = triggers.get("right", None)
+                    if rTrigger is None: return
+                    pressedImage = rTrigger.get("pressed")
+                    image = ctk.CTkImage(Image.open(pressedImage))
                 
             
         if axisLabel == None:
             return
         
 
-
-            
         self.c_input_a.configure(text=axisLabel)
         self.c_input_b.configure(text=f"{axisVal:.4f}") # print(f"{num:.2f}") 
         self.c_input_image.configure(image = image)
