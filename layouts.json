@@ -1,5 +1,6 @@
 {
   "N64": {
+    "name":  "N64",
     "canvasSize": [ 400, 280 ],
     "background": "",
     "buttons": {
@@ -117,13 +118,11 @@
       "DPDOWN": "D-DOWN",
       "DPLEFT": "D-LEFT",
       "DPRIGHT": "D-RIGHT",
-      "GUIDE": "START",
-      "axisAsButton": {
-        "lefttrigger": "Z"
-      }
+      "GUIDE": "START"
     }
   },
   "XBox": {
+    "name": "XBox",
     "canvasSize": [ 400, 280 ],
     "background": "",
     "buttons": {
@@ -223,7 +222,7 @@
       },
       "right": {
         "center": [ 250, 190 ],
-        "size": [ 80, 80],
+        "size": [ 80, 80 ],
         "MAX_OFFSET": 12,
         "image": "UIElements/N64/THUMB_STICK.png"
       }
@@ -239,7 +238,7 @@
         "pos": [ 355, 40 ],
         "size": [ 64, 64 ],
         "pressed": "UIElements/XBox/xbox_rt.png",
-        "unpressed": "UIElements/XBox/xbox_rt_outline.png" 
+        "unpressed": "UIElements/XBox/xbox_rt_outline.png"
       }
     },
     "inputMap": {

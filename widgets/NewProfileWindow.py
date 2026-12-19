@@ -18,6 +18,8 @@ class NewProfileWindow(ctk.CTkToplevel):
         self.chosenLayoutName = "N64"
         self.chosenLayout = self.dataLoader.layouts.get(self.chosenLayoutName)
 
+        self.inputMapVar = self.chosenLayout.get("inputMap", None)
+
         self.setupUI()
 
         self.controller_info_frame.setLayout(self.chosenLayout)
@@ -28,7 +30,7 @@ class NewProfileWindow(ctk.CTkToplevel):
     def setupUI(self):
         self.minsize(width=500, height=0)
         # Window setup
-        self.title("User Registration Form")
+        self.title("Profile Editor")
         self.resizable(True, True)
 
         # Configure root grid to center the form card
@@ -115,7 +117,7 @@ class NewProfileWindow(ctk.CTkToplevel):
 
         self.InputDisplayCanvas = InputDisplayCanvas(self.form_frame, self.dataLoader)
         self.InputDisplayCanvas.grid(row=10, rowspan=2,  column=0, columnspan=2, padx=20, pady=(0,10), sticky="new")
-        self.InputDisplayCanvas.drawUIMap()
+        self.InputDisplayCanvas.drawUIMap(self.chosenLayoutName)
         
         # --------------------------------------------------------
 
@@ -131,7 +133,7 @@ class NewProfileWindow(ctk.CTkToplevel):
         
         # ---------- Map Details/Edit------------
         
-        self.mappingEditor = MappingEditor(self, width= 100)
+        self.mappingEditor = MappingEditor(self, self.inputMapVar, width= 100)
 
         self.mapExpandBtn = ctk.CTkButton(
             self.form_frame,
@@ -140,7 +142,9 @@ class NewProfileWindow(ctk.CTkToplevel):
         )
         self.mapExpandBtn.grid(row=9, column=0, columnspan=2, padx=20, pady=(5, 20), sticky="ew")
 
-    #UI Events
+    # ---------------------------------------------------
+    # ------------------ UI Events ----------------------
+    # ---------------------------------------------------    
     
     def customLayoutToggle(self):
         if self.custom_layout_var.get() is True:
@@ -149,6 +153,7 @@ class NewProfileWindow(ctk.CTkToplevel):
             self.layout_select.configure(state = "normal")
     
     def submit_form(self):
+        print(self.inputMapVar)
         # TODO move to DataLoader
         # newProfile = Profile("try", "N64", "new", False)
         # with open("data.json", "w", encoding="utf-8") as f:
@@ -157,22 +162,28 @@ class NewProfileWindow(ctk.CTkToplevel):
         # Since this profile is JUST the n64 stuff, this is all that's needed
         isCustomLayout = self.custom_layout_var.get()
         layoutBase = ""
-        if isCustomLayout:
-            pass
-        else:
-            layoutBase = self.chosenLayoutName
+        # if isCustomLayout:
+        #     pass
+        # else:
+        layoutBase = self.chosenLayoutName
+
+            # Convert self.inputMappingVar to dict
+        print("FINAL arr -------", self.inputMapVar)
+        
+        profileName = self.name_entry.get()
+        if profileName == "":
+            profileName = f"Profile_{len(self.dataLoader.profiles)}"
         
         profileDefaultsN64 = {
-                "name": self.name_entry.get(),
+                "name": profileName,
                 "hasCustomLayout": isCustomLayout,
                 "layoutBase": layoutBase, # Reference to existing default layout
-                "layout": {}, # Actual custom inputMap
-                "hasCustomInputMap": False,
-                "inputMapBase": "N64", # Reference to existing default inputMap
-                "inputMap": {}, # Actual custom inputMap
+                "layout": {}, # Actual custom ui layout if exists
+                "inputMapBase": self.chosenLayoutName, # Reference to existing default inputMap
+                "inputMap": self.inputMapVar, # Actual custom inputMap
             }
 
-        profiles = []
+        profiles = self.dataLoader.profiles.copy()
         
         profiles.append(profileDefaultsN64)
         

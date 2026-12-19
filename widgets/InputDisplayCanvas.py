@@ -29,7 +29,7 @@ class InputDisplayCanvas(ctk.CTkCanvas):
     # ----------- UI Methods
         
     # Draw selected InputMap
-    def drawUIMap(self, mapLabel = "N64"): # Gotten from profile.layout
+    def drawUIMap(self, mapLabel): # Gotten from profile.layout
         
         if self.dataLoader.layouts is None:
             print("Create UI Layout: Error reading map data")
