@@ -233,3 +233,12 @@ class InputHandler:
         guuid = guid_str
             
         return guuid
+    
+    # only works for standard i think
+    def getControllerInputs(self, standardController):
+        available = []
+        for btn in range(sdl2.SDL_CONTROLLER_BUTTON_MAX):
+            if sdl2.SDL_GameControllerHasButton(standardController, btn):
+                name = sdl2.SDL_GameControllerGetStringForButton(btn).decode("utf-8")
+                available.append(name.upper())
+        return available

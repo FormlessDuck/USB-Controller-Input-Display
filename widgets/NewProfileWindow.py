@@ -1,4 +1,4 @@
-from InputListener import InputHandler
+﻿from InputListener import InputHandler
 from .InputDisplayCanvas import InputDisplayCanvas
 from .ControllerInfoFrame import ControllerInfoFrame
 from .MappingEditor import MappingEditor
@@ -116,7 +116,7 @@ class NewProfileWindow(ctk.CTkToplevel):
         # ------ InputDisplayCanvas
 
         self.InputDisplayCanvas = InputDisplayCanvas(self.form_frame, self.dataLoader)
-        self.InputDisplayCanvas.grid(row=10, rowspan=2,  column=0, columnspan=2, padx=20, pady=(0,10), sticky="new")
+        self.InputDisplayCanvas.grid(row=10, rowspan=2,  column=0, columnspan=2, padx=20, pady=(0,10), sticky="n")
         self.InputDisplayCanvas.drawUIMap(self.chosenLayoutName)
         
         # --------------------------------------------------------
@@ -133,7 +133,18 @@ class NewProfileWindow(ctk.CTkToplevel):
         
         # ---------- Map Details/Edit------------
         
-        self.mappingEditor = MappingEditor(self, self.saveInputMapChanges, width= 100)
+        self.mapDetailsFrame = ctk.CTkFrame(self)
+        self.mapDetailsFrame.grid(row=0, column=5, columnspan=500, sticky="nesw")
+        
+
+
+        # -----------------
+        
+        self.mappingEditor = MappingEditor(self.mapDetailsFrame, self.saveInputMapChanges, width= 400)
+        # self.mappingEditor.grid(
+        #         row=1, column=5, rowspan=100, 
+        #         padx=(10,20), pady=25,
+        #         sticky="nesw")
 
         self.mapExpandBtn = ctk.CTkButton(
             self.form_frame,
@@ -208,10 +219,14 @@ class NewProfileWindow(ctk.CTkToplevel):
             
             # Pack it (make visible)
             self.mappingEditor.grid(
-                row=0, column=5, rowspan=100, 
+                row=1, column=0, columnspan=2,
                 padx=(10,20), pady=25,
                 sticky="nesw")
+
           
+            if self.activeController: # if controller is connected at the time of showing the mappings, give the detected inputs
+                self.mappingEditor.setInputValues(self.inputHandler.getControllerInputs(self.activeController))
+                
             self.mappingEditor.refreshView(self.chosenLayout)
 
         else:
@@ -276,6 +291,11 @@ class NewProfileWindow(ctk.CTkToplevel):
         
         # Reshow the controller info frame on connection
         self.controller_info_frame.grid(row=4, column=0, columnspan=2, padx=(15,15), pady=(15,15), sticky="neswew")
+        
+        inputVals = self.inputHandler.getControllerInputs(controller)
+        self.mappingEditor.setInputValues(inputVals)
+        
+
         pass
         
     def handleCloseActiveControllers(self):
