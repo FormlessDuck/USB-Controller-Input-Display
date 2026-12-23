@@ -505,7 +505,7 @@ class MappingEditor(ctk.CTkFrame):
             # Unhighlight all (or just the last pressed)
                 last_Pressed_row = self.mapDetailItems.get( self.lastPressed, None)    
                 if self.lastPressed is not None and last_Pressed_row is not None:
-                    last_Pressed_row[1].configure(fg_color="Gray15")
+                    last_Pressed_row["frame"].configure(fg_color="Gray15")
                     
                 mappingRowFrame = self.mapDetailItems[rawName]["frame"]
                 mappingRowFrame.configure(fg_color="Gray35")
